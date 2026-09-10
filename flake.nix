@@ -5,6 +5,17 @@
   inputs.flake-utils.url = "github:numtide/flake-utils";
   inputs.treefmt-nix.url = "github:numtide/treefmt-nix";
 
+  # Inputs this flake does not use itself, carried here so that consumers can reach them
+  # with `follows = "haskell-nix-dev/<name>"` instead of declaring their own `url`. A
+  # consumer that follows every module-owned input has exactly ONE pin of its own — this
+  # flake's rev — so its whole locked graph is a pure function of that rev and cannot drift
+  # input by input. Both are pointed at this flake's nixpkgs, which is the same nixpkgs
+  # consumers follow, so nothing in the graph pulls in a second one.
+  inputs.flake-parts.url = "github:hercules-ci/flake-parts";
+  inputs.flake-parts.inputs.nixpkgs-lib.follows = "nixpkgs";
+  inputs.pre-commit-hooks.url = "github:cachix/git-hooks.nix";
+  inputs.pre-commit-hooks.inputs.nixpkgs.follows = "nixpkgs";
+
   # The Cachix substituter and its public key, so consumers pull prebuilt toolchains
   # (notably the ghc9124 HLS, built from source) instead of compiling them. Populated by CI
   # (.github/workflows/build.yml). nixConfig is only honored for users who trust this flake;
@@ -14,7 +25,7 @@
     extra-trusted-public-keys = [ "shinzui.cachix.org-1:QEmAoJrA9WwLP0uxfDgktLi2BRrcvQQWdz8NzcMg4/E=" ];
   };
 
-  outputs = { self, nixpkgs, flake-utils, treefmt-nix }:
+  outputs = { self, nixpkgs, flake-utils, treefmt-nix, ... }:
     let
       # Canonical set of supported GHC attribute names. To add or drop a version,
       # edit this list (and keep defaultGhc pointing at a member). ghc9124 (9.12.4) is the
