@@ -80,7 +80,8 @@ Add this flake as an input and build a dev shell from its library. A minimal con
   inputs.flake-utils.url = "github:numtide/flake-utils";
 
   outputs = { self, nixpkgs, flake-utils, haskell-nix-dev }:
-    flake-utils.lib.eachDefaultSystem (system:
+    # Not eachDefaultSystem: this flake's nixpkgs (26.11) dropped x86_64-darwin.
+    flake-utils.lib.eachSystem [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ] (system:
       let pkgs = import nixpkgs { inherit system; };
       in {
         devShells.default = haskell-nix-dev.lib.${system}.mkDevShell {

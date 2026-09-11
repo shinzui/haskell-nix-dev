@@ -1,7 +1,7 @@
 {
   description = "Reusable multi-version GHC/HLS/cabal toolchains for Haskell projects";
 
-  inputs.nixpkgs.url = "github:nixos/nixpkgs/4df1b885d76a54e1aa1a318f8d16fd6005b6401f";
+  inputs.nixpkgs.url = "github:nixos/nixpkgs/d5dfd8e6716dde34398bc14bc87c10dece9c8c68";
   inputs.flake-utils.url = "github:numtide/flake-utils";
   inputs.treefmt-nix.url = "github:numtide/treefmt-nix";
 
@@ -43,8 +43,12 @@
       # toolchain without HLS. Add "ghc9141" here (a one-line change) once nixpkgs ships a
       # buildable 9.14 HLS. See the ExecPlan Decision Log / Surprises & Discoveries.
       hlsGhcs = [ "ghc9124" ];
+
+      # flake-utils' defaultSystems minus x86_64-darwin, which nixpkgs 26.11 dropped
+      # (evaluating any package there now throws).
+      systems = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
     in
-    flake-utils.lib.eachDefaultSystem (system:
+    flake-utils.lib.eachSystem systems (system:
       let
         pkgs = import nixpkgs { inherit system; };
 
