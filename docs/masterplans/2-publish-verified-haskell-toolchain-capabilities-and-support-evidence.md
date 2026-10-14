@@ -5,6 +5,7 @@ title: "Publish verified Haskell toolchain capabilities and support evidence"
 kind: master-plan
 created_at: 2026-10-14T15:21:54Z
 intention: "intention_01m4xg13mwe84s9h3adshtdapx"
+mori_publish: true
 provenance:
   created_by:
     model: "gpt-6.1-sol"
@@ -16,6 +17,11 @@ provenance:
       at: 2026-10-14T15:34:19Z
       mode: "other"
       note: "Coordinate only the capability contract and the behavioral checks that consume it."
+    - model: "gpt-6.1-sol"
+      harness: "codex-cli"
+      at: 2026-10-14T17:32:37Z
+      mode: "update"
+      note: "Add cross-repository umbrella coordination and scoped Mori publication without changing implementation ownership."
 ---
 
 # Publish verified Haskell toolchain capabilities and support evidence
@@ -40,7 +46,7 @@ The first child preserves existing toolchain identities and migrates the channel
 
 No local ADR corpus or profiled ADR bundle existed at planning time. The children create filesystem ADRs for declared-versus-observed support and toolchain validation. [Master plan 1](1-reusable-multi-ghc-haskell-base-flake.md) supplies the delivered baseline and deferred HLS decision; this initiative preserves them.
 
-The independent channel follow-ons are `mori://shinzui/haskell-nix/plans/19-pre-generate-complete-locked-nix-haskell-dependency-recipes` and `mori://shinzui/haskell-nix/plans/20-build-project-development-shells-from-retained-runtime-package-sets` respectively. They are not children: full recipe generation does not depend on this toolchain initiative, and runtime shells integrate with an existing runtime contract outside its scope. Existing cohort generation, retained runtime, and dependency cache publication remain under `mori://shinzui/haskell-nix/masterplans/3-align-one-cabal-and-nix-package-set-across-the-rei-family-of-applications` in the channel repository.
+The independent channel follow-ons are `mori://shinzui/haskell-nix/plans/19-pre-generate-complete-locked-nix-haskell-dependency-recipes` and `mori://shinzui/haskell-nix/plans/20-build-project-development-shells-from-retained-runtime-package-sets` respectively. They remain outside this sub-master's child registry. The user subsequently requested a cross-repository umbrella, which coordinates this sub-master and the channel workstreams without changing these two local child plans. Existing cohort generation, retained runtime, and dependency cache publication remain under `mori://shinzui/haskell-nix/masterplans/3-align-one-cabal-and-nix-package-set-across-the-rei-family-of-applications` in the channel repository.
 
 ## Exec-Plan Registry
 
@@ -90,6 +96,9 @@ No implementation results are recorded. The initial inspection shows three expor
 ## Decision Log
 
 
+2026-10-14: Publish this effort document to Mori and coordinate with `mori://shinzui/haskell-nix/masterplans/4-coordinate-horizon-inspired-haskell-nix-performance-and-reliability-improvements` through an Integration relationship. Retain this repository's local master/child hierarchy, existing intention, and implementation contract.
+
+
 2026-10-14: Bundle only the capability contract and tests that consume it. Other Horizon-inspired improvements remain independent or belong to existing cohort/runtime plans; thematic similarity alone does not justify this master plan.
 
 2026-10-14: Keep one intention per child and a separate master-plan intention. Each was created with `mina ci --json` under the repository's existing active parent. The frontmatter fields are authoritative plan bindings; completion awaits actual delivery.
@@ -105,3 +114,5 @@ Planning only. Two child plans and their intention bindings exist; toolchain cap
 
 
 2026-10-14: Created from the Horizon comparison, reconciled existing cohort/runtime ownership, and checked native plan structure, canonical references, milestones, and intention bindings. This records planning, not implementation or independent review.
+
+2026-10-14: Added scoped Mori publication and cross-repository umbrella coordination; local toolchain dependencies remain unchanged.

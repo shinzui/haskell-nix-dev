@@ -6,6 +6,7 @@ kind: exec-plan
 created_at: 2026-10-14T15:21:55Z
 intention: "intention_01m4xg230yehq8za2t8m1zzvdt"
 master_plan: "docs/masterplans/2-publish-verified-haskell-toolchain-capabilities-and-support-evidence.md"
+mori_publish: true
 provenance:
   created_by:
     model: "gpt-6.1-sol"
@@ -17,6 +18,11 @@ provenance:
       at: 2026-10-14T15:34:19Z
       mode: "other"
       note: "Define offline behavioral probes, policy-derived CI coverage and fresh-worker cache receipts."
+    - model: "gpt-6.1-sol"
+      harness: "codex-cli"
+      at: 2026-10-14T17:32:37Z
+      mode: "update"
+      note: "Add cross-repository umbrella coordination and scoped Mori publication without changing implementation ownership."
 ---
 
 # Exercise GHC Cabal and HLS in toolchain compatibility checks
@@ -44,6 +50,9 @@ This is the second child of [the toolchain evidence master plan](../masterplans/
 No new execution results are available. Source inspection found bundle-only checks; existing documentation records a GHC 9.12 HLS profiling workaround and unavailable GHC 9.14 HLS.
 
 ## Decision Log
+
+
+2026-10-14: Publish this effort document to Mori and coordinate with `mori://shinzui/haskell-nix/masterplans/4-coordinate-horizon-inspired-haskell-nix-performance-and-reliability-improvements` through an Integration relationship. Retain this repository's local master/child hierarchy, existing intention, and implementation contract.
 
 
 2026-10-14: Treat runtime checks and cache verification as separate gates. A successful local build is not evidence that a fresh worker can retrieve it. HLS version output is not an editor-protocol compatibility test.
@@ -150,3 +159,5 @@ This plan owns `.github/workflows/build.yml`, `config/ci-runners.json`, smoke fi
 
 
 2026-10-14: Created from the Horizon comparison, reconciled existing cohort/runtime ownership, and checked native plan structure, canonical references, milestones, and intention bindings. This records planning, not implementation or independent review.
+
+2026-10-14: Added scoped Mori publication and cross-repository umbrella coordination; local toolchain dependencies remain unchanged.
