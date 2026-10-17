@@ -2,6 +2,7 @@
 """Collect and validate toolchain observations; never infer execution from realization."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import platform
@@ -133,10 +134,16 @@ def main():
         required = [outputs["bundle"]] + ([outputs["hls"]] if cell["hlsAvailable"] else [])
         store = ["--store", args.store] if args.store else []
         absent = []
+        initial_validity = []
         for path in paths:
-            found = subprocess.run(["nix", "path-info", *store, "--json", path], capture_output=True, text=True)
+            # New Nix path-info may return exit 0 with {path: null}. Ask the
+            # local store's validity API; metadata availability is not presence.
+            probe = ["nix-store", *store, "--check-validity", path]
+            found = subprocess.run(probe, capture_output=True, text=True, timeout=120)
+            initial_validity.append({"path": path, "command": probe, "exitCode": found.returncode,
+                                     "stderr": found.stderr})
             if found.returncode:
-                require(re.search(r"(?i)(not valid|does not exist|not a valid)", found.stderr),
+                require(re.search(r"(?i)path .* is not valid", found.stderr),
                         "Cannot establish initial absence: " + found.stderr)
                 absent.append(path)
         require(all(path in absent for path in required), "Bundle/HLS already present; this worker cannot prove fresh retrieval")
@@ -144,15 +151,18 @@ def main():
                    "--option", "substituters", cache["url"],
                    "--option", "trusted-public-keys", cache["publicKey"], *paths]
         built = run(command)
+        run(["nix-store", *store, "--check-validity", *paths])
         info = json.loads(run(["nix", "path-info", *store, "--json", *paths]).stdout)
         require(all(path in info and info[path] is not None for path in paths), "Retrieved output metadata incomplete")
         receipt = {"schemaVersion": 1, "kind": "cache", "status": "passed", "context": cell["context"],
                    "nativeSystem": capabilities["system"], "receiptLocation": args.receipt_location,
                    "workerIdentity": args.worker_identity, "freshWorker": True, "localBuildsDisabled": True,
                    "cacheConfiguration": cache, "initiallyAbsent": absent, "substituted": absent,
+                   "initialValidity": initial_validity,
                    "probes": {"substitution": {"status": "passed"}},
                    "command": command, "nixStdout": built.stdout, "nixStderr": built.stderr,
                    "metadata": info}
+    receipt["collectorSha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     verify(capabilities, args.compiler, receipt, receipt["kind"])
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")

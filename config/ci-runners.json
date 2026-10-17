@@ -1,4 +1,4 @@
 {
-  "aarch64-darwin": "macos-14",
+  "aarch64-darwin": "macos-26",
   "x86_64-linux": "ubuntu-latest"
 }

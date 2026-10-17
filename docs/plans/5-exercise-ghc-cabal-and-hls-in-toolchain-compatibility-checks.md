@@ -54,12 +54,16 @@ This is the second child of [the toolchain evidence master plan](../masterplans/
 
 ## Surprises & Discoveries
 
+2026-10-17 fresh-store preflight: Nix 2.35 path-info can exit 0 with a null path record, so return status alone cannot establish local validity. The cache verifier correctly stopped without claiming retrieval, but its presence predicate needs the authoritative `nix-store --check-validity` API. Record those initial observations and recheck validity after substitution. Darwin local store roots also require canonical parents such as `/private/tmp`; `/tmp` is a symlink. These failed preflights do not satisfy the cache gate.
+
 2026-10-17 native preflight: the first Apple Silicon and translated Linux checks stopped before Cabal because copying a store-backed fixture directory preserved read-only permissions. Stage explicit files in writable builder temporary directories. Serialized capability records also retain `allOutputs = true` string contexts for all four tools, causing diagnostic identities to request extra realizations. A direct `builtins.getContext` query confirms those contexts disappear after discarding diagnostic string context; actual tools remain explicit inputs. Neither failed attempt is accepted as a complete smoke result. Both fixes require native reruns. The later native program/Setup probes pass on both systems; Linux also completes its real positive/negative HLS sessions before a nested heredoc receipt step fails. Move receipt assembly into a standalone Python command. Pinned HLS source enables runtime options; a bounded two-capability session avoids all-core startup cost on the 36-core Mac. A direct native Mac session now passes typed hover, deliberate type error and clean shutdown. Final Nix smoke/evidence assembly still needs both-system reruns. Capability evidence now requires those actual HLS observations and exposes native versus translated execution qualification; partial labels remain unknown.
 
 
 Mori dependency lookup still fails because its database is absent. The pinned HLS 2.13.0.0 configuration documentation and Cabal 3.16.1.0 format source were fetched directly from their upstream tags into a scoped temporary directory. The direct cradle avoids a network solver and distinguishes the compiler boot Cabal library from the Cabal executable. The new artifact-upload action is pinned to the verified upstream v7.0.2 release commit after inspecting its declared inputs; existing actions are unchanged. Actual format and editor observations remain pending native execution.
 
 ## Decision Log
+
+2026-10-17: Map the existing Apple Silicon CI cell to the supported `macos-26` standard Arm runner. GitHub’s [runner reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) identifies that architecture; its [retirement announcement](https://github.blog/changelog/2026-10-01-github-actions-macos-14-runner-image-retirement/) ends macOS 14 service on 2026-11-02. The Nix system and exact tool recipes remain the existing declarations.
 
 
 2026-10-14: Publish this effort document to Mori and coordinate with `mori://shinzui/haskell-nix/masterplans/4-coordinate-horizon-inspired-haskell-nix-performance-and-reliability-improvements` through an Integration relationship. Retain this repository's local master/child hierarchy, existing intention, and implementation contract.
