@@ -106,6 +106,10 @@
       "bytes": 6768,
       "sha256": "428ef379763026cb8c193b630797655f2710003a3b0f407463949f626411b8dd"
     },
+    "final-implementation-checks.tar.gz": {
+      "bytes": 4652,
+      "sha256": "abd3a6d7ba801ce107efaae046e8f6e63d427a116d7a817d18fa60a2f7724078"
+    },
     "x86_64-linux-capabilities.json": {
       "bytes": 4361,
       "sha256": "9a9d88ed540ae2961cb852e1402c7881b7167404ba6e6e8885a6f020ca60c00a"
@@ -137,6 +141,22 @@
     "x86_64-linux-ghc9141-cache.json": {
       "bytes": 9739,
       "sha256": "02e255a1af3909b5a94a52978862e2c73e69f692c20416a06003881da4585a1d"
+    }
+  },
+  "finalImplementationCheck": {
+    "sourceRevision": "4a25db148d097ec5092564eec587147eed50f1b9",
+    "systems": {
+      "aarch64-darwin": {
+        "command": "nix flake check --print-build-logs --max-jobs 1 --cores 8",
+        "exitCode": 0,
+        "logSha256": "e776d120dfe1bc47f98dbc12569ee4db5ef443eef026f4d4900bde4588ccd6f5"
+      },
+      "x86_64-linux": {
+        "command": "nix flake check --print-build-logs --max-jobs 1 --cores 8 --option sandbox false --option filter-syscalls false",
+        "execution": "Apple amd64 translated Linux guest",
+        "exitCode": 0,
+        "logSha256": "3d3f0e607ec9c11cfcb736751a7352406815e7e9c40faa452a11cd9c705f4e78"
+      }
     }
   },
   "linuxExecutionEnvironment": {
