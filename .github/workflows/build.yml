@@ -98,6 +98,7 @@ jobs:
           worker = f'{os.environ["GITHUB_RUN_ID"]}:{os.environ["GITHUB_RUN_ATTEMPT"]}:{system}:verify-cache'
           for key in json.loads(os.environ["CELL_COMPILERS"]):
               subprocess.run(["python3", "scripts/toolchain-evidence.py", "cache", "--capabilities", "evidence/capabilities.json", "--compiler", key, "--worker-identity", worker, "--receipt-location", run_url, "--out", f"evidence/{key}-cache.json"], check=True)
+          subprocess.run(["python3", "scripts/check-toolchain-cache-miss.py", "--capabilities", "evidence/capabilities.json", "--worker-identity", worker, "--out", "evidence/expected-cache-miss.json"], check=True)
           PYCODE
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

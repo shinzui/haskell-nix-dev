@@ -1,0 +1,310 @@
+{
+  "cabalExecutableVersion": "3.16.1.0",
+  "commands": [
+    {
+      "command": [
+        "/nix/store/g1qpr9sf56sr9znrqk05wxqrbgnnyanj-ghc-9.12.4/bin/ghc",
+        "--numeric-version"
+      ],
+      "exitCode": 0,
+      "log": "command-00.log"
+    },
+    {
+      "command": [
+        "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0/bin/cabal",
+        "--numeric-version"
+      ],
+      "exitCode": 0,
+      "log": "command-01.log"
+    },
+    {
+      "command": [
+        "/nix/store/g1qpr9sf56sr9znrqk05wxqrbgnnyanj-ghc-9.12.4/bin/ghc-pkg",
+        "field",
+        "Cabal",
+        "version",
+        "--simple-output"
+      ],
+      "exitCode": 0,
+      "log": "command-02.log"
+    },
+    {
+      "command": [
+        "/nix/store/g1qpr9sf56sr9znrqk05wxqrbgnnyanj-ghc-9.12.4/bin/ghc",
+        "-package",
+        "containers",
+        "Main.hs",
+        "-o",
+        "program"
+      ],
+      "exitCode": 0,
+      "log": "command-03.log"
+    },
+    {
+      "command": [
+        "/nix/var/nix/builds/nix-78703-1413307470/toolchain-programs-l1w2cb4m/direct/program"
+      ],
+      "exitCode": 0,
+      "log": "command-04.log"
+    },
+    {
+      "command": [
+        "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0/bin/cabal",
+        "v2-build",
+        "all",
+        "--offline",
+        "--with-compiler=/nix/store/g1qpr9sf56sr9znrqk05wxqrbgnnyanj-ghc-9.12.4/bin/ghc",
+        "--with-hc-pkg=/nix/store/g1qpr9sf56sr9znrqk05wxqrbgnnyanj-ghc-9.12.4/bin/ghc-pkg"
+      ],
+      "exitCode": 0,
+      "log": "command-05.log"
+    },
+    {
+      "command": [
+        "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0/bin/cabal",
+        "list-bin",
+        "exe:toolchain-simple",
+        "--offline",
+        "--with-compiler=/nix/store/g1qpr9sf56sr9znrqk05wxqrbgnnyanj-ghc-9.12.4/bin/ghc",
+        "--with-hc-pkg=/nix/store/g1qpr9sf56sr9znrqk05wxqrbgnnyanj-ghc-9.12.4/bin/ghc-pkg"
+      ],
+      "exitCode": 0,
+      "log": "command-06.log"
+    },
+    {
+      "command": [
+        "/nix/var/nix/builds/nix-78703-1413307470/toolchain-programs-l1w2cb4m/simple/dist-newstyle/build/aarch64-osx/ghc-9.12.4/toolchain-simple-0.1.0.0/x/toolchain-simple/build/toolchain-simple/toolchain-simple"
+      ],
+      "exitCode": 0,
+      "log": "command-07.log"
+    },
+    {
+      "command": [
+        "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0/bin/cabal",
+        "v2-build",
+        "all",
+        "--offline",
+        "--with-compiler=/nix/store/g1qpr9sf56sr9znrqk05wxqrbgnnyanj-ghc-9.12.4/bin/ghc",
+        "--with-hc-pkg=/nix/store/g1qpr9sf56sr9znrqk05wxqrbgnnyanj-ghc-9.12.4/bin/ghc-pkg"
+      ],
+      "exitCode": 0,
+      "log": "command-08.log"
+    },
+    {
+      "command": [
+        "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0/bin/cabal",
+        "list-bin",
+        "exe:toolchain-simple",
+        "--offline",
+        "--with-compiler=/nix/store/g1qpr9sf56sr9znrqk05wxqrbgnnyanj-ghc-9.12.4/bin/ghc",
+        "--with-hc-pkg=/nix/store/g1qpr9sf56sr9znrqk05wxqrbgnnyanj-ghc-9.12.4/bin/ghc-pkg"
+      ],
+      "exitCode": 0,
+      "log": "command-09.log"
+    },
+    {
+      "command": [
+        "/nix/var/nix/builds/nix-78703-1413307470/toolchain-programs-l1w2cb4m/simple-3.16/dist-newstyle/build/aarch64-osx/ghc-9.12.4/toolchain-simple-0.1.0.0/x/toolchain-simple/build/toolchain-simple/toolchain-simple"
+      ],
+      "exitCode": 0,
+      "log": "command-10.log"
+    },
+    {
+      "command": [
+        "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0/bin/cabal",
+        "v2-build",
+        "all",
+        "--offline",
+        "--with-compiler=/nix/store/g1qpr9sf56sr9znrqk05wxqrbgnnyanj-ghc-9.12.4/bin/ghc",
+        "--with-hc-pkg=/nix/store/g1qpr9sf56sr9znrqk05wxqrbgnnyanj-ghc-9.12.4/bin/ghc-pkg"
+      ],
+      "exitCode": 1,
+      "log": "command-11.log"
+    },
+    {
+      "command": [
+        "/nix/store/g1qpr9sf56sr9znrqk05wxqrbgnnyanj-ghc-9.12.4/bin/ghc",
+        "-package",
+        "Cabal",
+        "Setup.hs",
+        "-o",
+        "setup"
+      ],
+      "exitCode": 0,
+      "log": "command-12.log"
+    },
+    {
+      "command": [
+        "/nix/var/nix/builds/nix-78703-1413307470/toolchain-programs-l1w2cb4m/setup-driver/setup",
+        "configure",
+        "--with-compiler=/nix/store/g1qpr9sf56sr9znrqk05wxqrbgnnyanj-ghc-9.12.4/bin/ghc",
+        "--with-hc-pkg=/nix/store/g1qpr9sf56sr9znrqk05wxqrbgnnyanj-ghc-9.12.4/bin/ghc-pkg",
+        "--package-db=clear",
+        "--package-db=global"
+      ],
+      "exitCode": 0,
+      "log": "command-13.log"
+    },
+    {
+      "command": [
+        "/nix/var/nix/builds/nix-78703-1413307470/toolchain-programs-l1w2cb4m/setup-driver/setup",
+        "build"
+      ],
+      "exitCode": 0,
+      "log": "command-14.log"
+    },
+    {
+      "command": [
+        "/nix/var/nix/builds/nix-78703-1413307470/toolchain-programs-l1w2cb4m/custom-3.14/dist/build/toolchain-custom/toolchain-custom"
+      ],
+      "exitCode": 0,
+      "log": "command-15.log"
+    },
+    {
+      "command": [
+        "/nix/var/nix/builds/nix-78703-1413307470/toolchain-programs-l1w2cb4m/setup-driver/setup",
+        "configure",
+        "--with-compiler=/nix/store/g1qpr9sf56sr9znrqk05wxqrbgnnyanj-ghc-9.12.4/bin/ghc",
+        "--with-hc-pkg=/nix/store/g1qpr9sf56sr9znrqk05wxqrbgnnyanj-ghc-9.12.4/bin/ghc-pkg",
+        "--package-db=clear",
+        "--package-db=global"
+      ],
+      "exitCode": 1,
+      "log": "command-16.log"
+    },
+    {
+      "command": [
+        "/nix/var/nix/builds/nix-78703-1413307470/toolchain-programs-l1w2cb4m/setup-driver/setup",
+        "configure",
+        "--with-compiler=/nix/store/g1qpr9sf56sr9znrqk05wxqrbgnnyanj-ghc-9.12.4/bin/ghc",
+        "--with-hc-pkg=/nix/store/g1qpr9sf56sr9znrqk05wxqrbgnnyanj-ghc-9.12.4/bin/ghc-pkg",
+        "--package-db=clear",
+        "--package-db=global"
+      ],
+      "exitCode": 1,
+      "log": "command-17.log"
+    }
+  ],
+  "compilerKey": "ghc9124",
+  "compilerVersion": "9.12.4",
+  "context": {
+    "compilerKey": "ghc9124",
+    "derivations": {
+      "bundle": "/nix/store/5xf2jmz4qrzcnw39qrfc67yag3zf5qwf-haskell-toolchain-ghc9124.drv",
+      "cabal": "/nix/store/kawy5yd6bnbi92gdkv9qfm4d42i79z3z-cabal-install-3.16.1.0.drv",
+      "compiler": "/nix/store/09j558h3q1pcl27nhy5hsg07xc3myzp7-ghc-9.12.4.drv",
+      "hls": "/nix/store/w52k49pwsjaiky4pd3as9ig52g7pncdk-haskell-language-server-2.13.0.0.drv"
+    },
+    "nixpkgsRevision": "d5dfd8e6716dde34398bc14bc87c10dece9c8c68",
+    "outputs": {
+      "bundle": "/nix/store/ibx8aw54iw8hrdl1hhgf8x4ayyfcla0j-haskell-toolchain-ghc9124",
+      "cabal": "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0",
+      "compiler": "/nix/store/g1qpr9sf56sr9znrqk05wxqrbgnnyanj-ghc-9.12.4",
+      "hls": "/nix/store/hb7nc6hk5hab3w9j2icx140m6zc0bvp5-haskell-language-server-2.13.0.0"
+    },
+    "sourceRevision": "0d181488fafc6c4c6e03e4aef2570d1c39cc729b",
+    "system": "aarch64-darwin",
+    "toolRecipeDigest": "e876068b801d7c6fde82bcb9dbc06e388424e4c0608b7e92eb73cffe3fb26213"
+  },
+  "execution": {
+    "collectorSystem": "aarch64-darwin",
+    "kind": "native"
+  },
+  "isolation": {
+    "activeRepositories": ":none",
+    "freshHome": true,
+    "offline": true,
+    "packageEnvironment": "-",
+    "workDirectory": "builder-temporary-directory"
+  },
+  "kind": "behavioral",
+  "nativeSystem": "aarch64-darwin",
+  "observations": {
+    "cabalExecutableFormats": {
+      "3.14": "passed",
+      "3.16": "passed",
+      "99.0": "unsupported-format"
+    },
+    "hlsSession": {
+      "cleanShutdown": true,
+      "compilerVersion": "9.12.4",
+      "hover": {
+        "contents": {
+          "kind": "markdown",
+          "value": "\n```haskell\nanswer :: Int\n```\n\n*Defined at /nix/var/nix/builds/nix-78703-1413307470/toolchain-hls-oz_kqkps/Smoke.hs:4:1*\n\n"
+        },
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 5
+          },
+          "start": {
+            "character": 12,
+            "line": 5
+          }
+        }
+      },
+      "initialized": true,
+      "probe": "hls-session",
+      "runtimeCapabilities": 2,
+      "schemaVersion": 1,
+      "serverVersion": "haskell-language-server version: 2.13.0.0 (GHC: 9.12.4) (PATH: /nix/store/hb7nc6hk5hab3w9j2icx140m6zc0bvp5-haskell-language-server-2.13.0.0/bin/.haskell-language-server-9.12.4-unwrapped)",
+      "status": "passed",
+      "typeErrorDiagnostics": [
+        {
+          "code": "GHC-83865",
+          "codeDescription": {
+            "href": "https://errors.haskell.org/messages/GHC-83865"
+          },
+          "data": {
+            "attachedReason": [
+              "-Wdeferred-type-errors"
+            ]
+          },
+          "message": "\u2022 Couldn't match type \u2018[Char]\u2019 with \u2018Int\u2019\n  Expected: Int\n    Actual: String\n\u2022 In the expression: \"wrong-type\"\n  In an equation for \u2018answer\u2019: answer = \"wrong-type\"",
+          "range": {
+            "end": {
+              "character": 21,
+              "line": 3
+            },
+            "start": {
+              "character": 9,
+              "line": 3
+            }
+          },
+          "severity": 1,
+          "source": "typecheck",
+          "tags": []
+        }
+      ]
+    },
+    "setupCabalVersion": "3.14.2.0",
+    "setupFormats": {
+      "3.14": "passed",
+      "3.16": "unsupported-format",
+      "99.0": "unsupported-format"
+    },
+    "setupSupportedFormats": [
+      "3.14"
+    ]
+  },
+  "probes": {
+    "cabal-offline": {
+      "status": "passed"
+    },
+    "custom-setup": {
+      "status": "passed"
+    },
+    "ghc-direct": {
+      "status": "passed"
+    },
+    "hls-session": {
+      "receipt": "hls/receipt.json",
+      "status": "passed"
+    }
+  },
+  "receiptLocation": "docs/evidence/toolchain-smoke/0d18148/aarch64-darwin-ghc9124-behavior.json",
+  "schemaVersion": 1,
+  "status": "passed",
+  "workerIdentity": "local-aarch64-darwin-0d18148"
+}

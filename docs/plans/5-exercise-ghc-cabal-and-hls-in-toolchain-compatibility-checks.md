@@ -44,13 +44,13 @@ This is the second child of [the toolchain evidence master plan](../masterplans/
 ## Progress
 
 
-2026-10-17 implementation started: additive policy-derived smoke outputs now stage direct GHC, isolated offline Cabal, boot-Cabal Custom Setup format probes and a bounded framed HLS session with a deliberately broken cradle. Fourteen Python tests pass, covering stale identities, missing probes/formats/runners, incomplete cache claims and protocol failures. These are implementation and controlled protocol results; actual native smoke and fresh-worker retrieval remain pending. Compiler work is deferred while the independent channel EP-18 paired campaign runs on this host. CI discovery and dependent post-publication retrieval jobs are prepared but have not run. No compiler, Cabal, HLS or input pin changed.
+2026-10-17 native acceptance: both policy-derived compiler smoke checks and all 29 pure policy contracts terminate successfully on Apple Silicon and in the user-selected translated x86 Linux Apple guest at immutable revision `0d181488fafc6c4c6e03e4aef2570d1c39cc729b`. Four exact behavioral receipts, original logs, capability snapshots, evaluated evidence views and actual-receipt rejection results are retained under [the batch manifest](../evidence/toolchain-smoke/0d18148/manifest.json). Every supplied complete behavior/cache view passes. Four fresh-store retrieval receipts and disabled-builder cache misses on both systems are retained in the same batch. Fifteen Python contracts pass. CI coverage and dependent retrieval jobs are implemented, but no hosted run/publication receipt is claimed. No tool recipe or input pin changed.
 
 - [x] (2026-10-17) Protocol/receipt foundation: bounded framed sessions and exact observation validation pass fourteen controlled positive/negative Python tests; native tool execution and separate fresh-worker acceptance remain below.
-- [ ] M1: Add meaningful GHC, Cabal, and Setup fixtures and positive/negative probes.
-- [ ] M2: Exercise a real HLS editor session wherever HLS is declared available.
+- [x] (2026-10-17) M1: Both compilers directly compile/run and build offline Cabal fixtures on both systems. The executable accepts formats 3.14/3.16; boot Cabal 3.14.2.0 supports Setup 3.14, and boot Cabal 3.16.0.0 supports 3.14/3.16. Future format 99.0 fails for the expected format reason.
+- [x] (2026-10-17) M2: Real HLS 2.13.0.0 under GHC 9.12.4 initializes, returns an Int hover, diagnoses a deliberate type error and shuts down cleanly on both systems. Broken-cradle negatives fail for the intended invalid flag. GHC 9.14.1 explicitly records HLS unavailable. Linux execution retains Apple translation and guest limits.
 - [ ] M3: Generate CI coverage from policy and publish behavior/cache receipts.
-- [ ] M4: Verify fresh-worker retrieval, document support evidence, and distill ADRs.
+- [x] (2026-10-17) M4: Four receipts prove initially absent custom bundle/HLS paths were retrieved into independent fresh stores with local and remote builds disabled. Darwin copies 733 paths for the default compiler; translated Linux copies 582, with source caches recorded explicitly. Secondary bundles are separately absent before retrieval. Deliberate unpublished derivations fail specifically at max-jobs = 0 and remain invalid on both systems. README and ADR 2 document the qualifications; hosted CI publication remains an M3 gate.
 
 ## Surprises & Discoveries
 
@@ -62,6 +62,8 @@ This is the second child of [the toolchain evidence master plan](../masterplans/
 Mori dependency lookup still fails because its database is absent. The pinned HLS 2.13.0.0 configuration documentation and Cabal 3.16.1.0 format source were fetched directly from their upstream tags into a scoped temporary directory. The direct cradle avoids a network solver and distinguishes the compiler boot Cabal library from the Cabal executable. The new artifact-upload action is pinned to the verified upstream v7.0.2 release commit after inspecting its declared inputs; existing actions are unchanged. Actual format and editor observations remain pending native execution.
 
 ## Decision Log
+
+2026-10-17: Fresh retrieval composes the declared Shinzui cache with the explicit standard NixOS upstream and both public keys, rather than inheriting host substituters. The [Cachix upstream contract](https://blog.cachix.org/posts/2020-07-28-upstream-caches-avoiding-pushing-paths-in-cache-nixos-org/) deliberately omits upstream-provided paths. Require custom bundle/HLS metadata from Shinzui before retrieval and retain that metadata and the exact cache pair. A Shinzui-only attempt failed safely because stock compiler/Cabal dependencies were absent; it is not a passing cache receipt.
 
 2026-10-17: Map the existing Apple Silicon CI cell to the supported `macos-26` standard Arm runner. GitHub’s [runner reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) identifies that architecture; its [retirement announcement](https://github.blog/changelog/2026-10-01-github-actions-macos-14-runner-image-retirement/) ends macOS 14 service on 2026-11-02. The Nix system and exact tool recipes remain the existing declarations.
 
@@ -78,12 +80,12 @@ Mori dependency lookup still fails because its database is absent. The pinned HL
 ## Outcomes & Retrospective
 
 
-Implementation is in progress. Offline fixture and protocol/receipt machinery is prepared; fourteen controlled Python tests pass. Native tool execution, exact unchanged-tool identity validation, published receipts and separate fresh-worker evidence remain pending.
+M1 and M2 are accepted with four retained exact behavioral receipts and both-system native check exit codes 0. Linux execution is explicitly translated. M4 is accepted with four qualified independent-store retrieval receipts and actual disabled-builder cache-miss negatives on both systems. M3 remains in progress: policy-derived CI, artifact publication, post-publication retrieval and the cache-miss gate are implemented, but actual hosted publication/run evidence is pending. Defaults never fetch or automatically promote these saved observations.
 
 ## Context and Orientation
 
 
-`flake.nix`'s `toolchainFor` returns compiler, Cabal, and optional HLS derivations. Its HLS closure extends the compiler package set to disable library profiling on `ghcide` and `hls-*`, preserving other cached inputs. `toolchainPackage` creates a `pkgs.buildEnv` bundle. Existing `checks` point at those same bundles. `.github/workflows/build.yml` realizes them using `nix flake check`, on `macos-14` and `ubuntu-latest`, and publishes through the `shinzui` Cachix cache with `useDaemon: false`.
+`flake.nix`'s `toolchainFor` returns compiler, Cabal, and optional HLS derivations. Its HLS closure extends the compiler package set to disable library profiling on `ghcide` and `hls-*`, preserving other cached inputs. `toolchainPackage` creates a `pkgs.buildEnv` bundle. Existing `checks` point at those same bundles. `.github/workflows/build.yml` realizes them using `nix flake check`, on policy-derived `macos-26` and `ubuntu-latest`, and publishes through the `shinzui` Cachix cache with `useDaemon: false`.
 
 The support metadata delivered by `docs/plans/4-publish-compiler-capabilities-and-an-explicit-platform-support-matrix.md` declares available/CI-required cells, HLS availability, and actual tool identities. This plan adds observations keyed to those inputs, not another compiler list. A Custom Setup is a Haskell program Cabal runs to configure/build a package. The `cabal-version` field describes the package-description format; support in the Cabal executable, compiler's Setup Cabal library, and cabal2nix parser can differ. This plan tests the toolchain's executable and Setup route; the channel owns cabal2nix parser checks separately.
 

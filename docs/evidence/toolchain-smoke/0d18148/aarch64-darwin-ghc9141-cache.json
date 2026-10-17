@@ -1,0 +1,212 @@
+{
+  "cacheConfiguration": {
+    "publicKey": "shinzui.cachix.org-1:QEmAoJrA9WwLP0uxfDgktLi2BRrcvQQWdz8NzcMg4/E=",
+    "url": "https://shinzui.cachix.org"
+  },
+  "collectorSha256": "0e2d2086ba0c6782bea4e9ca884c4d7f160a6ab357c8e45dde40c7a2fd441088",
+  "command": [
+    "nix",
+    "build",
+    "--store",
+    "local?root=/private/tmp/dev5-fresh-darwin-0d18148-v3",
+    "--no-link",
+    "--json",
+    "--max-jobs",
+    "0",
+    "--builders",
+    "",
+    "--option",
+    "substituters",
+    "https://shinzui.cachix.org https://cache.nixos.org",
+    "--option",
+    "trusted-public-keys",
+    "shinzui.cachix.org-1:QEmAoJrA9WwLP0uxfDgktLi2BRrcvQQWdz8NzcMg4/E= cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=",
+    "/nix/store/d57qk28mkcpq5ypgmfg24f0b60rqhd0h-haskell-toolchain-ghc9141",
+    "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0",
+    "/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1"
+  ],
+  "context": {
+    "compilerKey": "ghc9141",
+    "derivations": {
+      "bundle": "/nix/store/j1db2qim018ds56566k3hmn9234f03nl-haskell-toolchain-ghc9141.drv",
+      "cabal": "/nix/store/kawy5yd6bnbi92gdkv9qfm4d42i79z3z-cabal-install-3.16.1.0.drv",
+      "compiler": "/nix/store/2qddhfw2sr2iq7g1r9ky8grv4sryclx0-ghc-9.14.1.drv",
+      "hls": null
+    },
+    "nixpkgsRevision": "d5dfd8e6716dde34398bc14bc87c10dece9c8c68",
+    "outputs": {
+      "bundle": "/nix/store/d57qk28mkcpq5ypgmfg24f0b60rqhd0h-haskell-toolchain-ghc9141",
+      "cabal": "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0",
+      "compiler": "/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1",
+      "hls": null
+    },
+    "sourceRevision": "0d181488fafc6c4c6e03e4aef2570d1c39cc729b",
+    "system": "aarch64-darwin",
+    "toolRecipeDigest": "560a3c557ff75cd67c6d9aa228f189b2ae92e9d31dd6fb9e87ca29b623cd098b"
+  },
+  "freshWorker": true,
+  "initialValidity": [
+    {
+      "command": [
+        "nix-store",
+        "--store",
+        "local?root=/private/tmp/dev5-fresh-darwin-0d18148-v3",
+        "--check-validity",
+        "/nix/store/d57qk28mkcpq5ypgmfg24f0b60rqhd0h-haskell-toolchain-ghc9141"
+      ],
+      "exitCode": 1,
+      "path": "/nix/store/d57qk28mkcpq5ypgmfg24f0b60rqhd0h-haskell-toolchain-ghc9141",
+      "stderr": "error: path '/nix/store/d57qk28mkcpq5ypgmfg24f0b60rqhd0h-haskell-toolchain-ghc9141' is not valid\n"
+    },
+    {
+      "command": [
+        "nix-store",
+        "--store",
+        "local?root=/private/tmp/dev5-fresh-darwin-0d18148-v3",
+        "--check-validity",
+        "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0"
+      ],
+      "exitCode": 0,
+      "path": "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "nix-store",
+        "--store",
+        "local?root=/private/tmp/dev5-fresh-darwin-0d18148-v3",
+        "--check-validity",
+        "/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1"
+      ],
+      "exitCode": 1,
+      "path": "/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1",
+      "stderr": "error: path '/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1' is not valid\n"
+    }
+  ],
+  "initiallyAbsent": [
+    "/nix/store/d57qk28mkcpq5ypgmfg24f0b60rqhd0h-haskell-toolchain-ghc9141",
+    "/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1"
+  ],
+  "kind": "cache",
+  "localBuildsDisabled": true,
+  "metadata": {
+    "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0": {
+      "ca": null,
+      "deriver": "/nix/store/kawy5yd6bnbi92gdkv9qfm4d42i79z3z-cabal-install-3.16.1.0.drv",
+      "narHash": "sha256-m65jMi/iqtiehf93ZdLT4lw6bKf0ogfozKn1GSwG7Mk=",
+      "narSize": 86966984,
+      "references": [
+        "/nix/store/0iavzb323r97k7sps762r5kj1f2bny0b-libiconv-115.100.1",
+        "/nix/store/3kgl9rlvgwd63113vlbz7yh1js5y03fp-groff-1.24.1",
+        "/nix/store/4qp5gjs1sd6z22pknk5ff24494ikn0wy-gmp-with-cxx-6.3.0",
+        "/nix/store/9ihp157s1yjwa9vcfvbskbik18djv53q-libffi-40",
+        "/nix/store/byn0bp1h0mmnc53zqjhda2h9gli4y4ab-libresolv-96",
+        "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0",
+        "/nix/store/gyvvqx69fvrgxf0hr4jmb3rc7szg1c79-zlib-1.3.2",
+        "/nix/store/yqk6qhawnigv832m2zhcbs25nb37r73i-bash-5.3p15"
+      ],
+      "registrationTime": 1792264492,
+      "signatures": [
+        "cache.nixos.org-1:AwpcTe0alyzz7q9uhTET1cENZu4zGzoeteSQkR9P4Zrn84hAtFT+NUX0muEQfh3IR+IpDn60WF0gSyxnSUYdDg=="
+      ],
+      "storeDir": "/nix/store",
+      "ultimate": false,
+      "version": 1
+    },
+    "/nix/store/d57qk28mkcpq5ypgmfg24f0b60rqhd0h-haskell-toolchain-ghc9141": {
+      "ca": null,
+      "deriver": "/nix/store/j1db2qim018ds56566k3hmn9234f03nl-haskell-toolchain-ghc9141.drv",
+      "narHash": "sha256-dbA93DdinDXh5oLAI/jemmBOhbhEzDKbIDst+pDxmlM=",
+      "narSize": 7768,
+      "references": [
+        "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0",
+        "/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1"
+      ],
+      "registrationTime": 1792264626,
+      "signatures": [
+        "shinzui.cachix.org-1:+pvfTFj6+U8gndQIq/YRTc+a9YeKla6MbVpLSXthFhDsqF+LLhD3P9tj2D6XC5HA+7avGcQeG9RkTpT8NtYSCg=="
+      ],
+      "storeDir": "/nix/store",
+      "ultimate": false,
+      "version": 1
+    },
+    "/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1": {
+      "ca": null,
+      "deriver": "/nix/store/2qddhfw2sr2iq7g1r9ky8grv4sryclx0-ghc-9.14.1.drv",
+      "narHash": "sha256-eGeyHJkgkq1W7y43Vw+HZ+kBkAC9xq4xe1dmiuPGzhw=",
+      "narSize": 2162071008,
+      "references": [
+        "/nix/store/0iavzb323r97k7sps762r5kj1f2bny0b-libiconv-115.100.1",
+        "/nix/store/4czi5s6rqvdk060p98mzp6cihxq13chs-cctools-binutils-darwin-1010.6",
+        "/nix/store/4qp5gjs1sd6z22pknk5ff24494ikn0wy-gmp-with-cxx-6.3.0",
+        "/nix/store/90wkw4wdpz5bijwdwrcg29rai87yy54a-ghc-9.14.1-doc",
+        "/nix/store/9ihp157s1yjwa9vcfvbskbik18djv53q-libffi-40",
+        "/nix/store/cpffy4nv0cjgk9z6d0k9m53qqkcy3xlx-ncurses-6.6-dev",
+        "/nix/store/cpz4ihmdnnvwip57v8mhfzljng1vxky4-ncurses-6.6",
+        "/nix/store/g06apskfgai9pcp84cn1ig4b7l1rasjx-cctools-binutils-darwin-wrapper-1010.6",
+        "/nix/store/q5fm76ljl27nai13va4ya1y8n9sf3n87-coreutils-9.11",
+        "/nix/store/rlwqxz37a6xsg2wckjxpm0rrgvwy5sw5-libffi-40-dev",
+        "/nix/store/ydr5ya1lvzdr1adp20gs78rmb51n0phs-gmp-with-cxx-6.3.0-dev",
+        "/nix/store/yqk6qhawnigv832m2zhcbs25nb37r73i-bash-5.3p15",
+        "/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1",
+        "/nix/store/zb4dn54dd83q4vch99hy18kg0n8p9nwb-clang-wrapper-21.1.8"
+      ],
+      "registrationTime": 1792264626,
+      "signatures": [
+        "cache.nixos.org-1:B+Uqp3davL5bi0sjAjhBj5GKVaWRhlSqJDL8sLMbFm+txShv35cWTUtu1Gckr0PWWsrs6t9pJt4YZYvUBF9wBA=="
+      ],
+      "storeDir": "/nix/store",
+      "ultimate": false,
+      "version": 1
+    }
+  },
+  "nativeSystem": "aarch64-darwin",
+  "nixStderr": "these 3 paths will be fetched (463.1 MiB download, 2.8 GiB unpacked):\n  /nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1\n  /nix/store/90wkw4wdpz5bijwdwrcg29rai87yy54a-ghc-9.14.1-doc\n  /nix/store/d57qk28mkcpq5ypgmfg24f0b60rqhd0h-haskell-toolchain-ghc9141\ncopying path '/nix/store/90wkw4wdpz5bijwdwrcg29rai87yy54a-ghc-9.14.1-doc' from 'https://cache.nixos.org'...\ncopying path '/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1' from 'https://cache.nixos.org'...\ncopying path '/nix/store/d57qk28mkcpq5ypgmfg24f0b60rqhd0h-haskell-toolchain-ghc9141' from 'https://shinzui.cachix.org'...\n",
+  "nixStdout": "[\"/nix/store/d57qk28mkcpq5ypgmfg24f0b60rqhd0h-haskell-toolchain-ghc9141\",\"/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0\",\"/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1\"]\n",
+  "primaryCacheMetadata": {
+    "/nix/store/d57qk28mkcpq5ypgmfg24f0b60rqhd0h-haskell-toolchain-ghc9141": {
+      "ca": null,
+      "compression": "zstd",
+      "deriver": "/nix/store/j1db2qim018ds56566k3hmn9234f03nl-haskell-toolchain-ghc9141.drv",
+      "downloadHash": "sha256-CIBS8Gz5W4NjFCWoKvB3XgLwM6vI8sTJh+TTIBQM7sc=",
+      "downloadSize": 830,
+      "narHash": "sha256-dbA93DdinDXh5oLAI/jemmBOhbhEzDKbIDst+pDxmlM=",
+      "narSize": 7768,
+      "references": [
+        "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0",
+        "/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1"
+      ],
+      "registrationTime": null,
+      "signatures": [
+        "shinzui.cachix.org-1:+pvfTFj6+U8gndQIq/YRTc+a9YeKla6MbVpLSXthFhDsqF+LLhD3P9tj2D6XC5HA+7avGcQeG9RkTpT8NtYSCg=="
+      ],
+      "storeDir": "/nix/store",
+      "ultimate": false,
+      "url": "nar/10b7d83b-1021-46a0-a1fa-e0051f97e1da.nar.zst",
+      "version": 1
+    }
+  },
+  "probes": {
+    "substitution": {
+      "status": "passed"
+    }
+  },
+  "receiptLocation": "docs/evidence/toolchain-smoke/0d18148/aarch64-darwin-ghc9141-cache.json",
+  "retrievalCaches": [
+    {
+      "publicKey": "shinzui.cachix.org-1:QEmAoJrA9WwLP0uxfDgktLi2BRrcvQQWdz8NzcMg4/E=",
+      "url": "https://shinzui.cachix.org"
+    },
+    {
+      "publicKey": "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=",
+      "url": "https://cache.nixos.org"
+    }
+  ],
+  "schemaVersion": 1,
+  "status": "passed",
+  "substituted": [
+    "/nix/store/d57qk28mkcpq5ypgmfg24f0b60rqhd0h-haskell-toolchain-ghc9141",
+    "/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1"
+  ],
+  "workerIdentity": "isolated-empty-darwin-store-0d18148-v3"
+}

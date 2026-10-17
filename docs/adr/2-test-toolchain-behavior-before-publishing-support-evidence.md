@@ -1,6 +1,6 @@
 # Test toolchain behavior before publishing support evidence
 
-Status: Accepted policy; native behavior and fresh-worker observations pending.
+Status: Accepted; native behavior recorded with qualified translated Linux execution; qualified independent-store retrieval and deliberate cache misses recorded; hosted CI publication pending.
 
 Date: 2026-10-17
 
@@ -50,7 +50,7 @@ retrieval jobs. Required bundle/HLS paths must initially be absent. Retrieve exa
 outputs with local builds disabled and the intended cache configured explicitly;
 an actual miss fails. Never delete outputs or clear a user's store to manufacture
 freshness. Retain worker identities, absence observations, the command and final
-Nix metadata separately from behavior evidence. A warm worker cannot establish
+Nix metadata separately from behavior evidence. Use the local validity API for absence: path-info can exit successfully with null metadata. Recheck validity after substitution. Compose the declared Cachix cache with the explicit standard NixOS upstream and public keys because Cachix skips upstream paths; require custom bundle/HLS metadata from the primary cache and retain the exact cache pair. A warm worker cannot establish
 fresh retrieval. Explicit independent empty stores may supply qualified local
 retrieval observations without claiming a hosted CI run.
 

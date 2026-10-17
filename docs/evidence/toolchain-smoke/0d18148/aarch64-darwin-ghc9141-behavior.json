@@ -1,0 +1,273 @@
+{
+  "cabalExecutableVersion": "3.16.1.0",
+  "commands": [
+    {
+      "command": [
+        "/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1/bin/ghc",
+        "--numeric-version"
+      ],
+      "exitCode": 0,
+      "log": "command-00.log"
+    },
+    {
+      "command": [
+        "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0/bin/cabal",
+        "--numeric-version"
+      ],
+      "exitCode": 0,
+      "log": "command-01.log"
+    },
+    {
+      "command": [
+        "/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1/bin/ghc-pkg",
+        "field",
+        "Cabal",
+        "version",
+        "--simple-output"
+      ],
+      "exitCode": 0,
+      "log": "command-02.log"
+    },
+    {
+      "command": [
+        "/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1/bin/ghc",
+        "-package",
+        "containers",
+        "Main.hs",
+        "-o",
+        "program"
+      ],
+      "exitCode": 0,
+      "log": "command-03.log"
+    },
+    {
+      "command": [
+        "/nix/var/nix/builds/nix-78703-1413307469/toolchain-programs-f4siu6hb/direct/program"
+      ],
+      "exitCode": 0,
+      "log": "command-04.log"
+    },
+    {
+      "command": [
+        "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0/bin/cabal",
+        "v2-build",
+        "all",
+        "--offline",
+        "--with-compiler=/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1/bin/ghc",
+        "--with-hc-pkg=/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1/bin/ghc-pkg"
+      ],
+      "exitCode": 0,
+      "log": "command-05.log"
+    },
+    {
+      "command": [
+        "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0/bin/cabal",
+        "list-bin",
+        "exe:toolchain-simple",
+        "--offline",
+        "--with-compiler=/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1/bin/ghc",
+        "--with-hc-pkg=/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1/bin/ghc-pkg"
+      ],
+      "exitCode": 0,
+      "log": "command-06.log"
+    },
+    {
+      "command": [
+        "/nix/var/nix/builds/nix-78703-1413307469/toolchain-programs-f4siu6hb/simple/dist-newstyle/build/aarch64-osx/ghc-9.14.1/toolchain-simple-0.1.0.0/x/toolchain-simple/build/toolchain-simple/toolchain-simple"
+      ],
+      "exitCode": 0,
+      "log": "command-07.log"
+    },
+    {
+      "command": [
+        "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0/bin/cabal",
+        "v2-build",
+        "all",
+        "--offline",
+        "--with-compiler=/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1/bin/ghc",
+        "--with-hc-pkg=/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1/bin/ghc-pkg"
+      ],
+      "exitCode": 0,
+      "log": "command-08.log"
+    },
+    {
+      "command": [
+        "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0/bin/cabal",
+        "list-bin",
+        "exe:toolchain-simple",
+        "--offline",
+        "--with-compiler=/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1/bin/ghc",
+        "--with-hc-pkg=/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1/bin/ghc-pkg"
+      ],
+      "exitCode": 0,
+      "log": "command-09.log"
+    },
+    {
+      "command": [
+        "/nix/var/nix/builds/nix-78703-1413307469/toolchain-programs-f4siu6hb/simple-3.16/dist-newstyle/build/aarch64-osx/ghc-9.14.1/toolchain-simple-0.1.0.0/x/toolchain-simple/build/toolchain-simple/toolchain-simple"
+      ],
+      "exitCode": 0,
+      "log": "command-10.log"
+    },
+    {
+      "command": [
+        "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0/bin/cabal",
+        "v2-build",
+        "all",
+        "--offline",
+        "--with-compiler=/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1/bin/ghc",
+        "--with-hc-pkg=/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1/bin/ghc-pkg"
+      ],
+      "exitCode": 1,
+      "log": "command-11.log"
+    },
+    {
+      "command": [
+        "/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1/bin/ghc",
+        "-package",
+        "Cabal",
+        "Setup.hs",
+        "-o",
+        "setup"
+      ],
+      "exitCode": 0,
+      "log": "command-12.log"
+    },
+    {
+      "command": [
+        "/nix/var/nix/builds/nix-78703-1413307469/toolchain-programs-f4siu6hb/setup-driver/setup",
+        "configure",
+        "--with-compiler=/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1/bin/ghc",
+        "--with-hc-pkg=/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1/bin/ghc-pkg",
+        "--package-db=clear",
+        "--package-db=global"
+      ],
+      "exitCode": 0,
+      "log": "command-13.log"
+    },
+    {
+      "command": [
+        "/nix/var/nix/builds/nix-78703-1413307469/toolchain-programs-f4siu6hb/setup-driver/setup",
+        "build"
+      ],
+      "exitCode": 0,
+      "log": "command-14.log"
+    },
+    {
+      "command": [
+        "/nix/var/nix/builds/nix-78703-1413307469/toolchain-programs-f4siu6hb/custom-3.14/dist/build/toolchain-custom/toolchain-custom"
+      ],
+      "exitCode": 0,
+      "log": "command-15.log"
+    },
+    {
+      "command": [
+        "/nix/var/nix/builds/nix-78703-1413307469/toolchain-programs-f4siu6hb/setup-driver/setup",
+        "configure",
+        "--with-compiler=/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1/bin/ghc",
+        "--with-hc-pkg=/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1/bin/ghc-pkg",
+        "--package-db=clear",
+        "--package-db=global"
+      ],
+      "exitCode": 0,
+      "log": "command-16.log"
+    },
+    {
+      "command": [
+        "/nix/var/nix/builds/nix-78703-1413307469/toolchain-programs-f4siu6hb/setup-driver/setup",
+        "build"
+      ],
+      "exitCode": 0,
+      "log": "command-17.log"
+    },
+    {
+      "command": [
+        "/nix/var/nix/builds/nix-78703-1413307469/toolchain-programs-f4siu6hb/custom-3.16/dist/build/toolchain-custom/toolchain-custom"
+      ],
+      "exitCode": 0,
+      "log": "command-18.log"
+    },
+    {
+      "command": [
+        "/nix/var/nix/builds/nix-78703-1413307469/toolchain-programs-f4siu6hb/setup-driver/setup",
+        "configure",
+        "--with-compiler=/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1/bin/ghc",
+        "--with-hc-pkg=/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1/bin/ghc-pkg",
+        "--package-db=clear",
+        "--package-db=global"
+      ],
+      "exitCode": 1,
+      "log": "command-19.log"
+    }
+  ],
+  "compilerKey": "ghc9141",
+  "compilerVersion": "9.14.1",
+  "context": {
+    "compilerKey": "ghc9141",
+    "derivations": {
+      "bundle": "/nix/store/j1db2qim018ds56566k3hmn9234f03nl-haskell-toolchain-ghc9141.drv",
+      "cabal": "/nix/store/kawy5yd6bnbi92gdkv9qfm4d42i79z3z-cabal-install-3.16.1.0.drv",
+      "compiler": "/nix/store/2qddhfw2sr2iq7g1r9ky8grv4sryclx0-ghc-9.14.1.drv",
+      "hls": null
+    },
+    "nixpkgsRevision": "d5dfd8e6716dde34398bc14bc87c10dece9c8c68",
+    "outputs": {
+      "bundle": "/nix/store/d57qk28mkcpq5ypgmfg24f0b60rqhd0h-haskell-toolchain-ghc9141",
+      "cabal": "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0",
+      "compiler": "/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1",
+      "hls": null
+    },
+    "sourceRevision": "0d181488fafc6c4c6e03e4aef2570d1c39cc729b",
+    "system": "aarch64-darwin",
+    "toolRecipeDigest": "560a3c557ff75cd67c6d9aa228f189b2ae92e9d31dd6fb9e87ca29b623cd098b"
+  },
+  "execution": {
+    "collectorSystem": "aarch64-darwin",
+    "kind": "native"
+  },
+  "isolation": {
+    "activeRepositories": ":none",
+    "freshHome": true,
+    "offline": true,
+    "packageEnvironment": "-",
+    "workDirectory": "builder-temporary-directory"
+  },
+  "kind": "behavioral",
+  "nativeSystem": "aarch64-darwin",
+  "observations": {
+    "cabalExecutableFormats": {
+      "3.14": "passed",
+      "3.16": "passed",
+      "99.0": "unsupported-format"
+    },
+    "setupCabalVersion": "3.16.0.0",
+    "setupFormats": {
+      "3.14": "passed",
+      "3.16": "passed",
+      "99.0": "unsupported-format"
+    },
+    "setupSupportedFormats": [
+      "3.14",
+      "3.16"
+    ]
+  },
+  "probes": {
+    "cabal-offline": {
+      "status": "passed"
+    },
+    "custom-setup": {
+      "status": "passed"
+    },
+    "ghc-direct": {
+      "status": "passed"
+    },
+    "hls-session": {
+      "reason": "The pinned dependency set does not provide the shipped GHC 9.14 HLS build.",
+      "status": "not-available"
+    }
+  },
+  "receiptLocation": "docs/evidence/toolchain-smoke/0d18148/aarch64-darwin-ghc9141-behavior.json",
+  "schemaVersion": 1,
+  "status": "passed",
+  "workerIdentity": "local-aarch64-darwin-0d18148"
+}

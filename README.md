@@ -229,8 +229,16 @@ no external evidence.
 bundle/HLS outputs, disables local builds, uses the declared cache, and records
 final Nix metadata. A warm worker fails that precondition. An optional `--store`
 selects an independent empty store without clearing existing outputs. Actual native
-smoke and separate fresh-worker results remain pending during implementation;
-passing controlled Python tests alone makes neither claim. See
+smoke receipts for both systems are retained under
+[the immutable smoke batch](docs/evidence/toolchain-smoke/0d18148/manifest.json);
+Linux ran under Apple amd64 translation with the documented guest limits.
+Four separate independent-store cache receipts and both-system disabled-builder
+cache-miss negatives also pass for that exact revision. Hosted CI publication
+remains pending. The collector
+requires custom bundle/HLS metadata from Shinzui and retrieves the closure using
+Shinzui plus the explicit standard NixOS upstream, with local and remote builders
+disabled. It records both sources and uses local validity checks before and after
+retrieval. Controlled Python tests alone establish neither execution nor retrieval. See
 [the probe policy](docs/adr/2-test-toolchain-behavior-before-publishing-support-evidence.md).
 
 Toolchains are cached on **Cachix** (`shinzui.cachix.org`). CI

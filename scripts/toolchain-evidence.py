@@ -8,6 +8,15 @@ from pathlib import Path
 import platform
 import re
 import subprocess
+import sys
+
+
+# Cachix skips paths already published by its standard upstream. Keep this
+# explicit rather than inheriting unrelated caches from a worker's configuration.
+UPSTREAM_CACHE = {
+    "url": "https://cache.nixos.org",
+    "publicKey": "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=",
+}
 
 
 def read(path):
@@ -15,7 +24,11 @@ def read(path):
 
 
 def run(command):
-    return subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=True, timeout=3600)
+    result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=3600)
+    if result.returncode:
+        sys.stderr.write(result.stderr)
+        result.check_returncode()
+    return result
 
 
 def require(condition, message):
@@ -147,9 +160,13 @@ def main():
                         "Cannot establish initial absence: " + found.stderr)
                 absent.append(path)
         require(all(path in absent for path in required), "Bundle/HLS already present; this worker cannot prove fresh retrieval")
+        primary_metadata = json.loads(run(["nix", "path-info", "--store", cache["url"], "--json", *required]).stdout)
+        require(all(primary_metadata.get(path) is not None for path in required),
+                "Required custom bundle/HLS outputs are missing from the declared primary cache")
+        retrieval_caches = [cache, UPSTREAM_CACHE]
         command = ["nix", "build", *store, "--no-link", "--json", "--max-jobs", "0", "--builders", "",
-                   "--option", "substituters", cache["url"],
-                   "--option", "trusted-public-keys", cache["publicKey"], *paths]
+                   "--option", "substituters", " ".join(item["url"] for item in retrieval_caches),
+                   "--option", "trusted-public-keys", " ".join(item["publicKey"] for item in retrieval_caches), *paths]
         built = run(command)
         run(["nix-store", *store, "--check-validity", *paths])
         info = json.loads(run(["nix", "path-info", *store, "--json", *paths]).stdout)
@@ -158,6 +175,7 @@ def main():
                    "nativeSystem": capabilities["system"], "receiptLocation": args.receipt_location,
                    "workerIdentity": args.worker_identity, "freshWorker": True, "localBuildsDisabled": True,
                    "cacheConfiguration": cache, "initiallyAbsent": absent, "substituted": absent,
+                   "retrievalCaches": retrieval_caches, "primaryCacheMetadata": primary_metadata,
                    "initialValidity": initial_validity,
                    "probes": {"substitution": {"status": "passed"}},
                    "command": command, "nixStdout": built.stdout, "nixStderr": built.stderr,

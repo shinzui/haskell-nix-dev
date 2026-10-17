@@ -1,0 +1,196 @@
+{
+  "behavioralStatus": "passed",
+  "cacheCollectors": {
+    "check-toolchain-cache-miss.py": "ae52826c0179d12e8610a473b2e74e0f3806fa469614904dfe0248290c3e4edc",
+    "toolchain-evidence.py": "0e2d2086ba0c6782bea4e9ca884c4d7f160a6ab357c8e45dde40c7a2fd441088"
+  },
+  "cacheQualification": "Independent initially empty local stores on Darwin and Linux, using Shinzui plus the explicit NixOS upstream; no hosted GitHub Actions run. Compiler cells share only their per-system worker store; the second custom bundle is initially absent.",
+  "cacheRetrievals": {
+    "aarch64-darwin/ghc9124": {
+      "initiallyAbsent": [
+        "/nix/store/ibx8aw54iw8hrdl1hhgf8x4ayyfcla0j-haskell-toolchain-ghc9124",
+        "/nix/store/ccjihgs38m5qgvksik031vjz1cn9qksy-cabal-install-3.16.1.0",
+        "/nix/store/g1qpr9sf56sr9znrqk05wxqrbgnnyanj-ghc-9.12.4",
+        "/nix/store/hb7nc6hk5hab3w9j2icx140m6zc0bvp5-haskell-language-server-2.13.0.0"
+      ],
+      "localBuildsDisabled": true,
+      "pathsCopiedBySource": {
+        "https://cache.nixos.org": 56,
+        "https://shinzui.cachix.org": 677
+      },
+      "workerIdentity": "isolated-empty-darwin-store-0d18148-v3"
+    },
+    "aarch64-darwin/ghc9141": {
+      "initiallyAbsent": [
+        "/nix/store/d57qk28mkcpq5ypgmfg24f0b60rqhd0h-haskell-toolchain-ghc9141",
+        "/nix/store/z7wrinvkbkfkbim1gz3z1j5rs3cg9b93-ghc-9.14.1"
+      ],
+      "localBuildsDisabled": true,
+      "pathsCopiedBySource": {
+        "https://cache.nixos.org": 2,
+        "https://shinzui.cachix.org": 1
+      },
+      "workerIdentity": "isolated-empty-darwin-store-0d18148-v3"
+    },
+    "x86_64-linux/ghc9124": {
+      "initiallyAbsent": [
+        "/nix/store/8waax274g5h1j05xwhz4mnbnq1z10ghz-haskell-toolchain-ghc9124",
+        "/nix/store/wnlk6ywzgh5hfiwbky7za7pxb00bp2bb-cabal-install-3.16.1.0",
+        "/nix/store/i6nc2j7qpx67im29fw36z9dwcmak69zf-ghc-9.12.4",
+        "/nix/store/bm2xw2wrs7y8nq8ax27x2sz494c8dz2p-haskell-language-server-2.13.0.0"
+      ],
+      "localBuildsDisabled": true,
+      "pathsCopiedBySource": {
+        "https://cache.nixos.org": 76,
+        "https://shinzui.cachix.org": 506
+      },
+      "workerIdentity": "isolated-empty-linux-store-0d18148-v3"
+    },
+    "x86_64-linux/ghc9141": {
+      "initiallyAbsent": [
+        "/nix/store/v6gr1kwhqlvqh58fxzq9d5smmjy54wpw-haskell-toolchain-ghc9141",
+        "/nix/store/bd9c93banq0cm07hashc66a7p04r0bs0-ghc-9.14.1"
+      ],
+      "localBuildsDisabled": true,
+      "pathsCopiedBySource": {
+        "https://cache.nixos.org": 2,
+        "https://shinzui.cachix.org": 1
+      },
+      "workerIdentity": "isolated-empty-linux-store-0d18148-v3"
+    }
+  },
+  "cacheStatus": "passed",
+  "controlledContracts": {
+    "policy": 29,
+    "python": 14
+  },
+  "controlledContractsAfterCacheRegression": 15,
+  "files": {
+    "aarch64-darwin-capabilities.json": {
+      "bytes": 4367,
+      "sha256": "3a0dcc2ee715f330dc8033be273b661e7caa9c656c1abfc81fd85fb29eec176c"
+    },
+    "aarch64-darwin-complete-evidence-view.json": {
+      "bytes": 5771,
+      "sha256": "1fe58d5e2e4bcd0514aed6681a8d50876b651543fdb9eee7a584cf79ced7ef9e"
+    },
+    "aarch64-darwin-evidence-view.json": {
+      "bytes": 4512,
+      "sha256": "2a60923be70326dcd1452890a8a87ec6acea943bbabc59200320880b8d70d308"
+    },
+    "aarch64-darwin-expected-cache-miss.json": {
+      "bytes": 2634,
+      "sha256": "0d4f624c03105c009293f2170f5ec575cbb4d3745c514da334f5c3a649343122"
+    },
+    "aarch64-darwin-ghc9124-behavior.json": {
+      "bytes": 9942,
+      "sha256": "b0d18bbd91f1de5e88b68bc7cd17282ad1e78754ffb5ecffff86ba3bf1ea7f1a"
+    },
+    "aarch64-darwin-ghc9124-cache.json": {
+      "bytes": 187824,
+      "sha256": "938b9cc4ecc688c5e75fa7aaff44cb2eaf267f95048b32258ae78753070634a0"
+    },
+    "aarch64-darwin-ghc9141-behavior.json": {
+      "bytes": 8558,
+      "sha256": "ac11ad231360cd085ca4c5937a1b679a96725c79e3f2fdf30276ae71c440673a"
+    },
+    "aarch64-darwin-ghc9141-cache.json": {
+      "bytes": 9458,
+      "sha256": "163edf5084ece74581c5e00525ec8566510c219fb071a1dade1fb0b3715f776d"
+    },
+    "actual-receipt-negative-results.json": {
+      "bytes": 3636,
+      "sha256": "9dfa7d189529ece65b497da1476a04e6acccbd3e3ee31c21a12e8bc22b6cfbe8"
+    },
+    "behavior-raw-evidence.tar.gz": {
+      "bytes": 6768,
+      "sha256": "428ef379763026cb8c193b630797655f2710003a3b0f407463949f626411b8dd"
+    },
+    "x86_64-linux-capabilities.json": {
+      "bytes": 4361,
+      "sha256": "9a9d88ed540ae2961cb852e1402c7881b7167404ba6e6e8885a6f020ca60c00a"
+    },
+    "x86_64-linux-complete-evidence-view.json": {
+      "bytes": 5761,
+      "sha256": "f3cfbdc3dca7ff7bd37064ceda8418eb7b8fdb51eb97ed1b3593d3ed34e5c9e9"
+    },
+    "x86_64-linux-evidence-view.json": {
+      "bytes": 4506,
+      "sha256": "326fefeeaef1edbf3843a91080d897351074a9df25affb619aaf9203dc22ff49"
+    },
+    "x86_64-linux-expected-cache-miss.json": {
+      "bytes": 2496,
+      "sha256": "967372167779d8490425206c6a9daac2e39a755224b7dab0847e2169a664c984"
+    },
+    "x86_64-linux-ghc9124-behavior.json": {
+      "bytes": 9973,
+      "sha256": "f9af354a7e9909434ed0c70d1410aca57dc384fca3c196094453744bcada78be"
+    },
+    "x86_64-linux-ghc9124-cache.json": {
+      "bytes": 152529,
+      "sha256": "86ca1daa37b48a56f02ae02559866e2b7256fe4f4b0e8c3b0c41366145efad30"
+    },
+    "x86_64-linux-ghc9141-behavior.json": {
+      "bytes": 8591,
+      "sha256": "3603aca1a368838a2446a0b8261183a720e24000df7ee4cb37c4fa2fddf0460d"
+    },
+    "x86_64-linux-ghc9141-cache.json": {
+      "bytes": 9739,
+      "sha256": "02e255a1af3909b5a94a52978862e2c73e69f692c20416a06003881da4585a1d"
+    }
+  },
+  "linuxExecutionEnvironment": {
+    "id": "mp3-linux-builder",
+    "image": {
+      "descriptor": {
+        "digest": "sha256:7a007c766426c1877758ddc5cb87a965ac131fc78c582ce0083d922d51ae945c",
+        "mediaType": "application/vnd.docker.distribution.manifest.list.v2+json",
+        "size": 745
+      },
+      "reference": "ghcr.io/nixos/nix:2.35.2"
+    },
+    "mounts": [
+      {
+        "destination": "/workspace",
+        "options": [
+          "ro"
+        ],
+        "source": "/Users/shinzui/Keikaku/bokuno/haskell-nix",
+        "type": {
+          "virtiofs": {}
+        }
+      }
+    ],
+    "nixSettings": {
+      "cores": 8,
+      "filter-syscalls": false,
+      "max-jobs": 1,
+      "sandbox": false
+    },
+    "platform": {
+      "architecture": "amd64",
+      "os": "linux"
+    },
+    "resources": {
+      "cpuOverhead": 1,
+      "cpus": 8,
+      "memoryInBytes": 25769803776
+    },
+    "rosetta": true,
+    "translation": "Apple amd64 translation on Apple Silicon; not physical x86 hardware"
+  },
+  "nativeCheckExitCodes": {
+    "aarch64-darwin": 0,
+    "x86_64-linux": 0
+  },
+  "qualifications": [
+    "Linux target execution uses Apple amd64 translation; sandbox and syscall filtering disabled in guest.",
+    "Darwin execution is native Apple Silicon.",
+    "Observations apply only to the named immutable source revision; later revisions require matching receipts.",
+    "Hosted CI run/publication remains pending. Collectors recorded above observe immutable tools at the source revision without rebinding receipt contexts to later commits."
+  ],
+  "schemaVersion": 1,
+  "sourceProject": "mori://shinzui/haskell-nix-dev",
+  "sourceRevision": "0d181488fafc6c4c6e03e4aef2570d1c39cc729b",
+  "toolDerivationsMatchCapabilityMigration": true
+}

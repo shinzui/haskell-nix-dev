@@ -1,7 +1,11 @@
 import copy
 import importlib.util
+import json
 from pathlib import Path
+import subprocess
+import tempfile
 import unittest
+from unittest import mock
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "toolchain-evidence.py"
@@ -92,6 +96,51 @@ class EvidenceTests(unittest.TestCase):
                          {"include": [{"system": "aarch64-darwin", "runner": "macos", "compilers": ["new-compiler"]}]})
         with self.assertRaisesRegex(ValueError, "has no runner"):
             evidence.matrix(policy, {})
+
+    def test_cache_collection_uses_validity_and_explicit_upstream(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            capabilities = root / "capabilities.json"
+            capabilities.write_text(json.dumps(self.capabilities))
+            output = root / "receipt.json"
+            arguments = [str(SCRIPT), "cache", "--capabilities", str(capabilities),
+                         "--compiler", "ghc9124", "--store", "local?root=/worker",
+                         "--worker-identity", "fresh", "--receipt-location", "ci/cache",
+                         "--out", str(output)]
+            metadata = {path: {"narHash": "hash"} for path in ("bundle", "cabal", "ghc", "hls")}
+            def observed(command):
+                if command[:2] == ["nix", "path-info"]:
+                    return subprocess.CompletedProcess(command, 0, json.dumps(metadata), "")
+                return subprocess.CompletedProcess(command, 0, "[]", "substituted")
+            # Local presence is answered only by check-validity. It must never
+            # use path-info's exit code (which can be 0 for null metadata).
+            missing = subprocess.CompletedProcess([], 1, "", "error: path 'output' is not valid")
+            with mock.patch.object(evidence.sys, "argv", arguments), \
+                 mock.patch.object(evidence, "native_system", return_value="aarch64-darwin"), \
+                 mock.patch.object(evidence.subprocess, "run", return_value=missing) as validity, \
+                 mock.patch.object(evidence, "run", side_effect=observed) as commands:
+                evidence.main()
+            self.assertEqual(validity.call_count, 4)
+            self.assertTrue(all(call.args[0][0] == "nix-store" and "--check-validity" in call.args[0]
+                                for call in validity.call_args_list))
+            receipt = json.loads(output.read_text())
+            self.assertEqual(len(receipt["initialValidity"]), 4)
+            self.assertEqual(receipt["retrievalCaches"], [self.capabilities["cacheConfiguration"], evidence.UPSTREAM_CACHE])
+            command = receipt["command"]
+            self.assertEqual(command[command.index("substituters") + 1], "cache https://cache.nixos.org")
+            self.assertEqual(command[command.index("--max-jobs") + 1], "0")
+            self.assertEqual(command[command.index("--builders") + 1], "")
+            self.assertTrue(any(call.args[0][0] == "nix-store" for call in commands.call_args_list))
+
+            output.unlink()
+            with mock.patch.object(evidence.sys, "argv", arguments), \
+                 mock.patch.object(evidence, "native_system", return_value="aarch64-darwin"), \
+                 mock.patch.object(evidence.subprocess, "run", return_value=missing), \
+                 mock.patch.object(evidence, "run", return_value=subprocess.CompletedProcess([], 0, '{"bundle": null}', "")) as commands:
+                with self.assertRaisesRegex(ValueError, "missing from the declared primary cache"):
+                    evidence.main()
+            self.assertEqual(commands.call_count, 1)
+            self.assertFalse(output.exists())
 
 
 if __name__ == "__main__":

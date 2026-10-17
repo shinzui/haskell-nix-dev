@@ -1,0 +1,51 @@
+{
+  "collectorSha256": "ae52826c0179d12e8610a473b2e74e0f3806fa469614904dfe0248290c3e4edc",
+  "command": [
+    "nix",
+    "build",
+    "--store",
+    "local?root=/private/tmp/dev5-deliberate-disabled-builder",
+    "--no-link",
+    "--json",
+    "--max-jobs",
+    "0",
+    "--builders",
+    "",
+    "--option",
+    "substituters",
+    "https://shinzui.cachix.org https://cache.nixos.org",
+    "--option",
+    "trusted-public-keys",
+    "shinzui.cachix.org-1:QEmAoJrA9WwLP0uxfDgktLi2BRrcvQQWdz8NzcMg4/E= cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=",
+    "/nix/store/k3h7rhdx8p2ibr19h8w54qzgvvr61r3y-toolchain-deliberate-cache-miss-1895f7f907c5ccec81ff78f5.drv^out"
+  ],
+  "derivation": {
+    "derivationPath": "/nix/store/k3h7rhdx8p2ibr19h8w54qzgvvr61r3y-toolchain-deliberate-cache-miss-1895f7f907c5ccec81ff78f5.drv",
+    "outputPath": "/nix/store/cvdf4dh4dppw25407m9y96pgn3s19lax-toolchain-deliberate-cache-miss-1895f7f907c5ccec81ff78f5"
+  },
+  "evaluationCommand": [
+    "nix",
+    "eval",
+    "--store",
+    "local?root=/private/tmp/dev5-deliberate-disabled-builder",
+    "--json",
+    "--expr",
+    "let d = builtins.derivation (builtins.fromJSON \"{\\\"name\\\": \\\"toolchain-deliberate-cache-miss-1895f7f907c5ccec81ff78f5\\\", \\\"system\\\": \\\"aarch64-darwin\\\", \\\"builder\\\": \\\"/bin/sh\\\", \\\"args\\\": [\\\"-c\\\", \\\"echo unexpected-local-build > $out\\\"]}\"); in { derivationPath = d.drvPath; outputPath = d.outPath; }"
+  ],
+  "exitCode": 1,
+  "finalValidity": {
+    "exitCode": 1,
+    "stderr": "error: path '/nix/store/cvdf4dh4dppw25407m9y96pgn3s19lax-toolchain-deliberate-cache-miss-1895f7f907c5ccec81ff78f5' is not valid\n"
+  },
+  "initialValidity": {
+    "exitCode": 1,
+    "stderr": "error: path '/nix/store/cvdf4dh4dppw25407m9y96pgn3s19lax-toolchain-deliberate-cache-miss-1895f7f907c5ccec81ff78f5' is not valid\n"
+  },
+  "kind": "expected-cache-miss",
+  "schemaVersion": 1,
+  "status": "passed",
+  "stderr": "this derivation will be built:\n  /nix/store/k3h7rhdx8p2ibr19h8w54qzgvvr61r3y-toolchain-deliberate-cache-miss-1895f7f907c5ccec81ff78f5.drv\n\u274c /nix/store/k3h7rhdx8p2ibr19h8w54qzgvvr61r3y-toolchain-deliberate-cache-miss-1895f7f907c5ccec81ff78f5.drv^out\nerror: Cannot build '/nix/store/k3h7rhdx8p2ibr19h8w54qzgvvr61r3y-toolchain-deliberate-cache-miss-1895f7f907c5ccec81ff78f5.drv'.\n       Reason: local builds are disabled (max-jobs = 0)\n       Hint: set 'max-jobs' to a non-zero value to enable local builds, or configure remote builders via 'builders'\n",
+  "stdout": "",
+  "system": "aarch64-darwin",
+  "workerIdentity": "dev5-darwin-disabled-build-negative-20261017"
+}
