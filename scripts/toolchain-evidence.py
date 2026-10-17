@@ -52,6 +52,14 @@ def verify(capabilities, key, receipt, kind):
         if not cell["hlsAvailable"]:
             require(receipt.get("probes", {}).get("hls-session", {}).get("status") == "not-available", "Unavailable HLS must be explicit")
         observed = receipt.get("observations", {})
+        if cell["hlsAvailable"]:
+            session = observed.get("hlsSession", {})
+            require(session.get("status") == "passed" and session.get("initialized") is True
+                    and isinstance(session.get("hover"), dict) and session["hover"].get("contents")
+                    and isinstance(session.get("typeErrorDiagnostics"), list) and session["typeErrorDiagnostics"]
+                    and session.get("cleanShutdown") is True
+                    and session.get("compilerVersion") == cell["tools"]["compiler"]["version"],
+                    "Missing or wrong native HLS session observations")
         require(isinstance(observed.get("setupCabalVersion"), str) and observed["setupCabalVersion"], "Missing boot Cabal version")
         require(observed.get("setupSupportedFormats") and "3.14" in observed["setupSupportedFormats"], "Missing required Setup format")
         require(observed.get("setupFormats", {}).get("99.0") == "unsupported-format", "Missing negative Setup format")

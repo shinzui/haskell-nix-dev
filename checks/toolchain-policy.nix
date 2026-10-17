@@ -37,9 +37,21 @@ let
     status = "passed";
     inherit context;
     nativeSystem = "aarch64-darwin";
+    execution.kind = "native";
     receiptLocation = "fixture:behavioral";
     probes = lib.genAttrs [ "ghc-direct" "cabal-offline" "custom-setup" "hls-session" ] (_: { status = "passed"; });
-    observations = { setupCabalVersion = "3.14.2.0"; setupSupportedFormats = [ "3.14" ]; };
+    observations = {
+      setupCabalVersion = "3.14.2.0";
+      setupSupportedFormats = [ "3.14" ];
+      hlsSession = {
+        status = "passed";
+        initialized = true;
+        compilerVersion = "9.12.4";
+        hover.contents = "answer :: Int";
+        typeErrorDiagnostics = [{ message = "expected Int; actual String"; }];
+        cleanShutdown = true;
+      };
+    };
   };
   cache = {
     schemaVersion = 1;
@@ -109,6 +121,26 @@ let
     malformedCache = (observed { cache = cache // { freshWorker = "true"; }; }).cacheEvidence.status == "unknown";
     incompleteSetup = (observed {
       behavioral = behavioral // { observations = { }; };
+    }).behaviorEvidence.status == "unknown";
+    missingHlsObservation = (observed {
+      behavioral = behavioral // { observations = builtins.removeAttrs behavioral.observations [ "hlsSession" ]; };
+    }).behaviorEvidence.status == "unknown";
+    wrongHlsCompilerObservation = (observed {
+      behavioral = behavioral // {
+        observations = behavioral.observations // {
+          hlsSession = behavioral.observations.hlsSession // { compilerVersion = "9.14.1"; };
+        };
+      };
+    }).behaviorEvidence.status == "unknown";
+    missingHlsDiagnosticObservation = (observed {
+      behavioral = behavioral // {
+        observations = behavioral.observations // {
+          hlsSession = behavioral.observations.hlsSession // { typeErrorDiagnostics = [ ]; };
+        };
+      };
+    }).behaviorEvidence.status == "unknown";
+    missingExecutionQualification = (observed {
+      behavioral = builtins.removeAttrs behavioral [ "execution" ];
     }).behaviorEvidence.status == "unknown";
     unavailableCannotClaimBehavior = unavailableObserved.behaviorEvidence.status == "unknown"
       && unavailableObserved.setupCabalVersion == null;

@@ -61,10 +61,20 @@ let
         && builtins.isAttrs (behavioral.observations or null)
         && builtins.all (name: (behavioral.probes.${name}.status or null) == "passed") required
         && (behavioral.nativeSystem or null) == system
+        && builtins.elem (behavioral.execution.kind or null) [ "native" "translated" ]
         && text (behavioral.observations.setupCabalVersion or null)
         && builtins.isList (behavioral.observations.setupSupportedFormats or null)
         && behavioral.observations.setupSupportedFormats != [ ]
-        && builtins.all text behavioral.observations.setupSupportedFormats;
+        && builtins.all text behavioral.observations.setupSupportedFormats
+        && (if cell.hlsAvailable then
+        let session = behavioral.observations.hlsSession or null;
+        in builtins.isAttrs session
+          && (session.status or null) == "passed" && (session.initialized or false) == true
+          && (session.compilerVersion or null) == tools.compiler.version
+          && builtins.isAttrs (session.hover or null) && (session.hover.contents or null) != null
+          && builtins.isList (session.typeErrorDiagnostics or null) && session.typeErrorDiagnostics != [ ]
+          && (session.cleanShutdown or false) == true
+      else (behavioral.probes.hls-session.status or null) == "not-available");
       cache = supplied.cache or null;
       requiredSubstitutions = lib.filter (value: value != null) [ outputs.bundle outputs.hls ];
       cacheMatches = matches "cache" cache
@@ -89,6 +99,7 @@ let
         if behaviorMatches then {
           status = "passed";
           receiptLocation = behavioral.receiptLocation;
+          inherit (behavioral) execution;
         } else unknown "No complete native behavioral receipt matches these exact inputs.";
       cacheEvidence =
         if cacheMatches then {

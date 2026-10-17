@@ -44,9 +44,9 @@ This is the second child of [the toolchain evidence master plan](../masterplans/
 ## Progress
 
 
-2026-10-17 implementation started: additive policy-derived smoke outputs now stage direct GHC, isolated offline Cabal, boot-Cabal Custom Setup format probes and a bounded framed HLS session with a deliberately broken cradle. Eleven Python tests pass, covering stale identities, missing probes/formats/runners, incomplete cache claims and protocol failures. These are implementation and controlled protocol results; actual native smoke and fresh-worker retrieval remain pending. Compiler work is deferred while the independent channel EP-18 paired campaign runs on this host. CI discovery and dependent post-publication retrieval jobs are prepared but have not run. No compiler, Cabal, HLS or input pin changed.
+2026-10-17 implementation started: additive policy-derived smoke outputs now stage direct GHC, isolated offline Cabal, boot-Cabal Custom Setup format probes and a bounded framed HLS session with a deliberately broken cradle. Fourteen Python tests pass, covering stale identities, missing probes/formats/runners, incomplete cache claims and protocol failures. These are implementation and controlled protocol results; actual native smoke and fresh-worker retrieval remain pending. Compiler work is deferred while the independent channel EP-18 paired campaign runs on this host. CI discovery and dependent post-publication retrieval jobs are prepared but have not run. No compiler, Cabal, HLS or input pin changed.
 
-- [x] (2026-10-17) Protocol/receipt foundation: bounded framed sessions and exact observation validation pass eleven controlled positive/negative Python tests; native tool execution and separate fresh-worker acceptance remain below.
+- [x] (2026-10-17) Protocol/receipt foundation: bounded framed sessions and exact observation validation pass fourteen controlled positive/negative Python tests; native tool execution and separate fresh-worker acceptance remain below.
 - [ ] M1: Add meaningful GHC, Cabal, and Setup fixtures and positive/negative probes.
 - [ ] M2: Exercise a real HLS editor session wherever HLS is declared available.
 - [ ] M3: Generate CI coverage from policy and publish behavior/cache receipts.
@@ -54,7 +54,7 @@ This is the second child of [the toolchain evidence master plan](../masterplans/
 
 ## Surprises & Discoveries
 
-2026-10-17 native preflight: the first Apple Silicon and translated Linux checks stopped before Cabal because copying a store-backed fixture directory preserved read-only permissions. Stage explicit files in writable builder temporary directories. Serialized capability records also retain `allOutputs = true` string contexts for all four tools, causing diagnostic identities to request extra realizations. A direct `builtins.getContext` query confirms those contexts disappear after discarding diagnostic string context; actual tools remain explicit inputs. Neither failed attempt is accepted as a complete smoke result. Both fixes require native reruns.
+2026-10-17 native preflight: the first Apple Silicon and translated Linux checks stopped before Cabal because copying a store-backed fixture directory preserved read-only permissions. Stage explicit files in writable builder temporary directories. Serialized capability records also retain `allOutputs = true` string contexts for all four tools, causing diagnostic identities to request extra realizations. A direct `builtins.getContext` query confirms those contexts disappear after discarding diagnostic string context; actual tools remain explicit inputs. Neither failed attempt is accepted as a complete smoke result. Both fixes require native reruns. The later native program/Setup probes pass on both systems; Linux also completes its real positive/negative HLS sessions before a nested heredoc receipt step fails. Move receipt assembly into a standalone Python command. Pinned HLS source enables runtime options; a bounded two-capability session avoids all-core startup cost on the 36-core Mac. A direct native Mac session now passes typed hover, deliberate type error and clean shutdown. Final Nix smoke/evidence assembly still needs both-system reruns. Capability evidence now requires those actual HLS observations and exposes native versus translated execution qualification; partial labels remain unknown.
 
 
 Mori dependency lookup still fails because its database is absent. The pinned HLS 2.13.0.0 configuration documentation and Cabal 3.16.1.0 format source were fetched directly from their upstream tags into a scoped temporary directory. The direct cradle avoids a network solver and distinguishes the compiler boot Cabal library from the Cabal executable. The new artifact-upload action is pinned to the verified upstream v7.0.2 release commit after inspecting its declared inputs; existing actions are unchanged. Actual format and editor observations remain pending native execution.
@@ -74,7 +74,7 @@ Mori dependency lookup still fails because its database is absent. The pinned HL
 ## Outcomes & Retrospective
 
 
-Implementation is in progress. Offline fixture and protocol/receipt machinery is prepared; eleven controlled Python tests pass. Native tool execution, exact unchanged-tool identity validation, published receipts and separate fresh-worker evidence remain pending.
+Implementation is in progress. Offline fixture and protocol/receipt machinery is prepared; fourteen controlled Python tests pass. Native tool execution, exact unchanged-tool identity validation, published receipts and separate fresh-worker evidence remain pending.
 
 ## Context and Orientation
 

@@ -14,14 +14,19 @@ import tempfile
 import time
 
 
-class Session:
-    def __init__(self, server, compiler, directory, timeout):
-        env = dict(os.environ, PATH=str(compiler / "bin") + os.pathsep + os.environ["PATH"],
+def compiler_environment(compiler, directory):
+    env = dict(os.environ, PATH=str(compiler / "bin") + os.pathsep + os.environ["PATH"],
                    GHC_ENVIRONMENT="-", HOME=str(directory / "home"),
                    XDG_CACHE_HOME=str(directory / "cache"))
-        for key in ("GHC_PACKAGE_PATH", "NIX_GHC", "NIX_GHCPKG", "NIX_GHC_LIBDIR"):
-            env.pop(key, None)
-        self.process = subprocess.Popen([str(server), "--lsp"], cwd=directory, env=env,
+    for key in ("GHC_PACKAGE_PATH", "NIX_GHC", "NIX_GHCPKG", "NIX_GHC_LIBDIR"):
+        env.pop(key, None)
+    return env
+
+
+class Session:
+    def __init__(self, server, compiler, directory, timeout):
+        self.process = subprocess.Popen([str(server), "--lsp", "+RTS", "-N2", "-RTS"], cwd=directory,
+                                        env=compiler_environment(compiler, directory),
                                         stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                         stderr=subprocess.PIPE, start_new_session=True)
         self.selector = selectors.DefaultSelector()
@@ -127,11 +132,12 @@ def main():
     receipt = {"schemaVersion": 1, "status": "failed", "probe": "hls-session"}
     session = None
     try:
-        compiler_version = subprocess.check_output([str(args.compiler / "bin/ghc"), "--numeric-version"], text=True, timeout=15).strip()
-        server_version = subprocess.check_output([str(args.server), "--version"], text=True, timeout=15).strip()
+        env = compiler_environment(args.compiler, directory)
+        compiler_version = subprocess.check_output([str(args.compiler / "bin/ghc"), "--numeric-version"], env=env, text=True, timeout=15).strip()
+        server_version = subprocess.check_output([str(args.server), "--version", "+RTS", "-N2", "-RTS"], env=env, text=True, timeout=30).strip()
         if compiler_version != args.expected_version or not re.search(r"GHC[: ]+" + re.escape(compiler_version) + r"\b", server_version):
             raise ValueError(f"Wrong HLS/compiler: {server_version}; compiler {compiler_version}")
-        receipt.update(compilerVersion=compiler_version, serverVersion=server_version)
+        receipt.update(compilerVersion=compiler_version, serverVersion=server_version, runtimeCapabilities=2)
         session = Session(args.server, args.compiler, directory, args.timeout)
         uri = (directory / "Smoke.hs").as_uri()
         session.send({"id": 1, "method": "initialize", "params": {

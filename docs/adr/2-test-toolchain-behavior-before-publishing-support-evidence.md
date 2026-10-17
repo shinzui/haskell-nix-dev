@@ -24,7 +24,9 @@ future format; unsupported formats must fail for their format requirement.
 Use the pinned HLS direct cradle and explicit server/compiler paths. A bounded
 framed LSP client initializes, opens a source document, requires an Int hover,
 changes the document to an incompatible value, requires the resulting type error,
-and shuts down. Broken cradles, wrong compilers, empty hover, malformed messages,
+and shuts down. Run this tiny editor probe with two explicit RTS capabilities,
+record that execution setting, and use the same exact compiler environment for
+version discovery and the session. Broken cradles, wrong compilers, empty hover, malformed messages,
 server exits and timeouts cannot pass. Compiler-only cells explicitly record HLS
 as unavailable. Controlled fake-server tests validate the harness; native sessions
 with actual HLS remain separate acceptance.
@@ -34,7 +36,11 @@ logs. Discard Nix string contexts from serialized diagnostic capability records:
 `drvPath` context carries `allOutputs = true` and can request unrelated build-time
 outputs. The check declares its exact compiler/Cabal/HLS components directly;
 diagnostic identities must not add realization dependencies. Copy fixture files
-into writable temporary directories without preserving read-only store permissions. Collection and verification do not build tools or fetch CI state during
+into writable temporary directories without preserving read-only store permissions.
+Assemble JSON receipts in a standalone Python command; nested Nix string indentation
+must not change Python heredocs. Retain the actual hover/type-error/shutdown observations
+in published receipts, require them in evidence views, and expose the native versus
+translated execution qualification. Collection and verification do not build tools or fetch CI state during
 flake evaluation. The source revision identifies the observation; tool derivations
 remain independent of tests, receipts and CI metadata. Unknown evidence stays
 unknown until a complete matching receipt is supplied to the capability constructor.

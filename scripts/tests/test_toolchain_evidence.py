@@ -17,12 +17,15 @@ class EvidenceTests(unittest.TestCase):
                    "derivations": {"compiler": "ghc.drv", "hls": "hls.drv"},
                    "outputs": {"compiler": "ghc", "cabal": "cabal", "bundle": "bundle", "hls": "hls"}}
         self.capabilities = {"system": "aarch64-darwin", "cacheConfiguration": {"url": "cache", "publicKey": "key"},
-                             "compilers": {"ghc9124": {"available": True, "hlsAvailable": True, "context": context}}}
+                             "compilers": {"ghc9124": {"available": True, "hlsAvailable": True, "context": context,
+                                                       "tools": {"compiler": {"version": "9.12.4"}}}}}
         self.receipt = {"schemaVersion": 1, "kind": "behavioral", "context": copy.deepcopy(context),
                         "nativeSystem": "aarch64-darwin", "receiptLocation": "ci/run", "status": "passed",
                         "execution": {"kind": "native"},
                         "probes": {key: {"status": "passed"} for key in ("ghc-direct", "cabal-offline", "custom-setup", "hls-session")},
-                        "observations": {"setupCabalVersion": "3.14.2.0", "setupSupportedFormats": ["3.14"],
+                        "observations": {"hlsSession": {"status": "passed", "initialized": True, "compilerVersion": "9.12.4",
+                                                         "hover": {"contents": "Int"}, "typeErrorDiagnostics": [{"message": "type mismatch"}], "cleanShutdown": True},
+                                         "setupCabalVersion": "3.14.2.0", "setupSupportedFormats": ["3.14"],
                                          "setupFormats": {"3.14": "passed", "3.16": "unsupported-format", "99.0": "unsupported-format"},
                                          "cabalExecutableFormats": {"3.14": "passed", "3.16": "passed", "99.0": "unsupported-format"}}}
 
@@ -56,7 +59,7 @@ class EvidenceTests(unittest.TestCase):
         self.check()
 
     def test_formats_and_qualification_required(self):
-        for field in ("setupCabalVersion", "setupSupportedFormats", "setupFormats", "cabalExecutableFormats"):
+        for field in ("setupCabalVersion", "setupSupportedFormats", "setupFormats", "cabalExecutableFormats", "hlsSession"):
             with self.subTest(field=field):
                 receipt = copy.deepcopy(self.receipt)
                 receipt["observations"].pop(field)
