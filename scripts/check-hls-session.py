@@ -10,6 +10,7 @@ import selectors
 import signal
 import shutil
 import subprocess
+import tempfile
 import time
 
 
@@ -114,8 +115,9 @@ def main():
     parser.add_argument("--timeout", type=float, default=120)
     parser.add_argument("--broken-cradle", action="store_true")
     args = parser.parse_args()
-    directory = args.output.resolve()
-    directory.mkdir(parents=True, exist_ok=False)
+    output = args.output.resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    directory = Path(tempfile.mkdtemp(prefix="toolchain-hls-"))
     shutil.copyfile(args.fixtures / "Smoke.hs", directory / "Smoke.hs")
     cradle = (args.fixtures / "hie.yaml").read_text()
     if args.broken_cradle:
@@ -173,9 +175,11 @@ def main():
     finally:
         if session:
             session.close()
-            (directory / "stderr.log").write_bytes(session.stderr)
-            (directory / "protocol.json").write_text(json.dumps(session.transcript, indent=2) + "\n")
-        (directory / "receipt.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+            (output / "stderr.log").write_bytes(session.stderr)
+            (output / "protocol.json").write_text(json.dumps(session.transcript, indent=2) + "\n")
+        shutil.copyfile(directory / "hie.yaml", output / "hie.yaml")
+        (output / "receipt.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+        shutil.rmtree(directory)
 
 
 if __name__ == "__main__":

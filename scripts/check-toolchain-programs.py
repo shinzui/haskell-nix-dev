@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import tempfile
 
 
 def main():
@@ -18,8 +19,9 @@ def main():
     parser.add_argument("--fixtures", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    root = args.output.resolve()
-    root.mkdir(parents=True, exist_ok=False)
+    output = args.output.resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    root = Path(tempfile.mkdtemp(prefix="toolchain-programs-"))
     home = root / "home"
     home.mkdir()
     config = home / "config"
@@ -39,7 +41,7 @@ def main():
         result = subprocess.run(list(map(str, command)), cwd=cwd, env=env,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                 text=True, timeout=180)
-        log = root / f"command-{len(commands):02d}.log"
+        log = output / f"command-{len(commands):02d}.log"
         log.write_text(result.stdout)
         commands.append({"command": list(map(str, command)), "exitCode": result.returncode,
                          "log": log.name})
@@ -124,9 +126,11 @@ def main():
                                 "setupSupportedFormats": [v for v, status in formats.items() if status == "passed"],
                                 "setupFormats": formats},
                "isolation": {"activeRepositories": ":none", "offline": True,
-                             "freshHome": True, "packageEnvironment": "-"},
+                             "freshHome": True, "packageEnvironment": "-",
+                             "workDirectory": "builder-temporary-directory"},
                "commands": commands}
-    (root / "receipt.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+    (output / "receipt.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+    shutil.rmtree(root)
     print(f"GHC {version}: direct, offline Cabal and Custom Setup probes passed")
 
 
