@@ -30,7 +30,7 @@ in  AgentPlans.AgentPlansCatalog::{
       , AgentPlans.ExposedPlan::{
         , kind = AgentPlans.PlanKind.ExecPlan
         , file = "docs/plans/4-publish-compiler-capabilities-and-an-explicit-platform-support-matrix.md"
-        , status = AgentPlans.PlanStatus.InProgress
+        , status = AgentPlans.PlanStatus.Complete
         , owner = None Text
         , summary = None Text
         , dependencies = [] : List AgentPlans.PlanDependency.Type
@@ -38,7 +38,7 @@ in  AgentPlans.AgentPlansCatalog::{
       , AgentPlans.ExposedPlan::{
         , kind = AgentPlans.PlanKind.ExecPlan
         , file = "docs/plans/5-exercise-ghc-cabal-and-hls-in-toolchain-compatibility-checks.md"
-        , status = AgentPlans.PlanStatus.NotStarted
+        , status = AgentPlans.PlanStatus.InProgress
         , owner = None Text
         , summary = None Text
         , dependencies =

@@ -46,6 +46,7 @@ This is the second child of [the toolchain evidence master plan](../masterplans/
 
 2026-10-17 implementation started: additive policy-derived smoke outputs now stage direct GHC, isolated offline Cabal, boot-Cabal Custom Setup format probes and a bounded framed HLS session with a deliberately broken cradle. Eleven Python tests pass, covering stale identities, missing probes/formats/runners, incomplete cache claims and protocol failures. These are implementation and controlled protocol results; actual native smoke and fresh-worker retrieval remain pending. Compiler work is deferred while the independent channel EP-18 paired campaign runs on this host. CI discovery and dependent post-publication retrieval jobs are prepared but have not run. No compiler, Cabal, HLS or input pin changed.
 
+- [x] (2026-10-17) Protocol/receipt foundation: bounded framed sessions and exact observation validation pass eleven controlled positive/negative Python tests; native tool execution and separate fresh-worker acceptance remain below.
 - [ ] M1: Add meaningful GHC, Cabal, and Setup fixtures and positive/negative probes.
 - [ ] M2: Exercise a real HLS editor session wherever HLS is declared available.
 - [ ] M3: Generate CI coverage from policy and publish behavior/cache receipts.

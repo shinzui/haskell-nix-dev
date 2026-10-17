@@ -42,6 +42,8 @@ jobs:
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
           # Publication completes synchronously before the dependent retrieval job.
           useDaemon: false
+      - name: Check protocol and receipt failure contracts
+        run: python3 -m unittest discover -s scripts/tests -p 'test_toolchain_*.py'
       - name: Build bundles and execute toolchain checks
         run: nix flake check --print-build-logs
       - name: Collect exact behavioral observations
@@ -67,6 +69,7 @@ jobs:
         with:
           name: toolchain-behavior-${{ matrix.system }}
           path: evidence/
+          if-no-files-found: error
 
   verify-cache:
     needs: [discover, build]
@@ -100,3 +103,4 @@ jobs:
         with:
           name: toolchain-cache-${{ matrix.system }}
           path: evidence/
+          if-no-files-found: error
