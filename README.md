@@ -183,6 +183,56 @@ and never enter the tool derivations. See [the decision](docs/adr/1-publish-decl
 
 ## Binary cache
 
+Behavioral checks are available separately from the existing bundle outputs:
+
+```bash
+nix build --no-link --print-build-logs .#checks.aarch64-darwin.toolchain-smoke-ghc9124
+nix build --no-link --print-build-logs .#checks.aarch64-darwin.toolchain-smoke-ghc9141
+python3 -m unittest discover -s scripts/tests -p 'test_toolchain_*.py'
+```
+
+Each check compiles and runs a direct GHC program, builds a Simple Cabal package
+offline with an empty HOME, and probes Custom Setup formats using the compiler's
+registered Cabal library. The HLS-enabled cell also requires an initialized editor
+session, a typed hover and a deliberate type-error diagnostic; a broken cradle
+must fail. The compiler-only cell records HLS as unavailable.
+
+CI discovers required systems and compilers from `lib.toolchainPolicy` using
+`config/ci-runners.json`; an unmapped required system fails discovery. Behavior
+artifacts and dependent fresh-worker cache artifacts are separate. To collect and
+verify a local behavioral receipt on the selected system:
+
+```bash
+nix eval --json .#lib.aarch64-darwin.toolchainCapabilities > /tmp/toolchain-capabilities.json
+nix log .#checks.aarch64-darwin.toolchain-smoke-ghc9124 > /tmp/toolchain-smoke.log 2>&1
+python3 scripts/toolchain-evidence.py behavior \
+  --capabilities /tmp/toolchain-capabilities.json --compiler ghc9124 \
+  --log /tmp/toolchain-smoke.log --execution-kind native \
+  --worker-identity local-native-check --receipt-location /tmp/toolchain-behavior.json \
+  --out /tmp/toolchain-behavior.json
+python3 scripts/toolchain-evidence.py verify \
+  --capabilities /tmp/toolchain-capabilities.json --compiler ghc9124 \
+  --receipt /tmp/toolchain-behavior.json
+```
+
+Use `--execution-kind translated` for a qualified translated Linux guest. Collection
+requires the original smoke log and exact matching source/tool context; a new revision
+requires a matching observation. Receipt files do not automatically change the flake's
+unknown evidence view. Call `lib/mkToolchainCapabilities.nix` with matching receipts
+under `evidence.<compilerKey>.behavioral` and `.cache` to inspect a supplied observation.
+Alternatively call `lib.<system>.toolchainCapabilitiesWithEvidence` with the same
+receipt map to use this flake's exact tools and context. Default evaluation fetches
+no external evidence.
+
+`toolchain-evidence.py cache` accepts the same capability/compiler selection plus
+`--worker-identity`, `--receipt-location` and `--out`. It requires initially absent
+bundle/HLS outputs, disables local builds, uses the declared cache, and records
+final Nix metadata. A warm worker fails that precondition. An optional `--store`
+selects an independent empty store without clearing existing outputs. Actual native
+smoke and separate fresh-worker results remain pending during implementation;
+passing controlled Python tests alone makes neither claim. See
+[the probe policy](docs/adr/2-test-toolchain-behavior-before-publishing-support-evidence.md).
+
 Toolchains are cached on **Cachix** (`shinzui.cachix.org`). CI
 (`.github/workflows/build.yml`) builds every toolchain on `aarch64-darwin` and `x86_64-linux`
 and pushes the results, so consumers **download** prebuilt binaries — notably the `ghc9124`

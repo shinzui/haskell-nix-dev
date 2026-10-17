@@ -118,12 +118,13 @@
               paths = [ t.compiler t.cabal ] ++ pkgs.lib.optional (t.hls != null) t.hls;
             };
           bundles = pkgs.lib.genAttrs availableGhcs toolchainPackage;
-          toolchainCapabilities = (import ./lib/mkToolchainCapabilities.nix { lib = pkgs.lib; }) {
-            inherit system toolchains bundles cacheConfiguration;
+          toolchainCapabilitiesWithEvidence = evidence: (import ./lib/mkToolchainCapabilities.nix { lib = pkgs.lib; }) {
+            inherit system toolchains bundles cacheConfiguration evidence;
             policy = toolchainPolicy;
             nixpkgsRevision = nixpkgs.rev;
             sourceRevision = self.rev or self.dirtyRev or null;
           };
+          toolchainCapabilities = toolchainCapabilitiesWithEvidence { };
 
           treefmtEval = treefmt-nix.lib.evalModule pkgs {
             projectRootFile = "flake.nix";
@@ -134,7 +135,7 @@
           formatter = treefmtEval.config.build.wrapper;
 
           lib = {
-            inherit mkDevShell mkProjectShell toolchainCapabilities;
+            inherit mkDevShell mkProjectShell toolchainCapabilities toolchainCapabilitiesWithEvidence;
             ghcVersions = toolchains;
             inherit defaultGhc;
           };
@@ -151,7 +152,17 @@
 
           checks = pkgs.lib.mapAttrs'
             (ghc: bundle: pkgs.lib.nameValuePair "toolchain-${ghc}" bundle)
-            bundles // {
+            bundles // (pkgs.lib.genAttrs (map (ghc: "toolchain-smoke-${ghc}") availableGhcs)
+            (name:
+              let ghc = pkgs.lib.removePrefix "toolchain-smoke-" name;
+              in import ./checks/toolchain-smoke.nix {
+                inherit pkgs system;
+                compilerKey = ghc;
+                toolchain = toolchains.${ghc};
+                policyCell = toolchainPolicy.systems.${system}.compilers.${ghc};
+                expectedVersion = toolchainPolicy.compilers.${ghc}.expectedVersion;
+                context = toolchainCapabilities.compilers.${ghc}.context;
+              })) // {
             project-shell-contract = import ./checks/project-shell-contract.nix { inherit pkgs; };
             toolchain-policy = import ./checks/toolchain-policy.nix { inherit pkgs; };
           };

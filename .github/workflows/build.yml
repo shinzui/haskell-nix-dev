@@ -6,42 +6,97 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
-    strategy:
-      # Never let one system's failure cancel the others — the macOS (aarch64-darwin)
-      # cache is the high-value target (HLS builds from source there), so it must run
-      # even if the Linux job fails.
-      fail-fast: false
-      matrix:
-        include:
-          - runner: macos-14      # aarch64-darwin — primary cache target (HLS from source)
-          - runner: ubuntu-latest # x86_64-linux  — cheap, what most downstream CI uses
-    runs-on: ${{ matrix.runner }}
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.value }}
     steps:
       - uses: actions/checkout@v4
-
       - uses: cachix/install-nix-action@v30
         with:
           extra_nix_config: |
             experimental-features = nix-command flakes
             accept-flake-config = true
+      - id: matrix
+        run: |
+          nix eval --json .#lib.toolchainPolicy > policy.json
+          value=$(python3 scripts/toolchain-evidence.py matrix --policy policy.json --runners config/ci-runners.json)
+          echo "value=$value" >> "$GITHUB_OUTPUT"
 
+  build:
+    needs: discover
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.discover.outputs.matrix) }}
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v30
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            accept-flake-config = true
       - uses: cachix/cachix-action@v15
         with:
           name: shinzui
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-          # Push all new paths once at job end (synchronous) rather than streaming via the
-          # background daemon. The daemon only gets a 60s drain grace at shutdown, which on the
-          # macOS runner is too short for the last large paths (it left "9 stuck jobs" and
-          # failed the job even though the build and most pushes succeeded). useDaemon: false
-          # has no such timeout — it blocks until the push completes.
+          # Publication completes synchronously before the dependent retrieval job.
           useDaemon: false
-
-      # `nix flake check` builds the `checks` outputs — the per-GHC toolchain bundles
-      # (compiler + cabal + HLS where shipped) EP-1 defined. These are the exact same
-      # derivations as `packages.toolchain-<ghc>`, so this single step realizes every
-      # expensive path. cachix-action pushes newly built paths to the cache afterward.
-      # Driving the build from the flake's own outputs keeps CI in sync with the
-      # canonical `supportedGhcs` list (no hard-coded version matrix to drift).
-      - name: Build all toolchains
+      - name: Build bundles and execute toolchain checks
         run: nix flake check --print-build-logs
+      - name: Collect exact behavioral observations
+        env:
+          CELL_SYSTEM: ${{ matrix.system }}
+          CELL_COMPILERS: ${{ toJSON(matrix.compilers) }}
+        run: |
+          mkdir -p evidence
+          nix eval --json ".#lib.$CELL_SYSTEM.toolchainCapabilities" > evidence/capabilities.json
+          python3 - <<'PYCODE'
+          import json, os, subprocess
+          from pathlib import Path
+          system = os.environ["CELL_SYSTEM"]
+          run_url = f'{os.environ["GITHUB_SERVER_URL"]}/{os.environ["GITHUB_REPOSITORY"]}/actions/runs/{os.environ["GITHUB_RUN_ID"]}'
+          worker = f'{os.environ["GITHUB_RUN_ID"]}:{os.environ["GITHUB_RUN_ATTEMPT"]}:{system}:build'
+          for key in json.loads(os.environ["CELL_COMPILERS"]):
+              log = Path(f"evidence/{key}.log")
+              result = subprocess.run(["nix", "log", f".#checks.{system}.toolchain-smoke-{key}"], capture_output=True, text=True, check=True)
+              log.write_text(result.stdout + result.stderr)
+              subprocess.run(["python3", "scripts/toolchain-evidence.py", "behavior", "--capabilities", "evidence/capabilities.json", "--compiler", key, "--log", str(log), "--execution-kind", "native", "--worker-identity", worker, "--receipt-location", run_url, "--out", f"evidence/{key}-behavior.json"], check=True)
+          PYCODE
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: toolchain-behavior-${{ matrix.system }}
+          path: evidence/
+
+  verify-cache:
+    needs: [discover, build]
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.discover.outputs.matrix) }}
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v30
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            accept-flake-config = true
+      - name: Retrieve published tools with local builds disabled
+        env:
+          CELL_SYSTEM: ${{ matrix.system }}
+          CELL_COMPILERS: ${{ toJSON(matrix.compilers) }}
+        run: |
+          mkdir -p evidence
+          nix eval --json ".#lib.$CELL_SYSTEM.toolchainCapabilities" > evidence/capabilities.json
+          python3 - <<'PYCODE'
+          import json, os, subprocess
+          system = os.environ["CELL_SYSTEM"]
+          run_url = f'{os.environ["GITHUB_SERVER_URL"]}/{os.environ["GITHUB_REPOSITORY"]}/actions/runs/{os.environ["GITHUB_RUN_ID"]}'
+          worker = f'{os.environ["GITHUB_RUN_ID"]}:{os.environ["GITHUB_RUN_ATTEMPT"]}:{system}:verify-cache'
+          for key in json.loads(os.environ["CELL_COMPILERS"]):
+              subprocess.run(["python3", "scripts/toolchain-evidence.py", "cache", "--capabilities", "evidence/capabilities.json", "--compiler", key, "--worker-identity", worker, "--receipt-location", run_url, "--out", f"evidence/{key}-cache.json"], check=True)
+          PYCODE
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: toolchain-cache-${{ matrix.system }}
+          path: evidence/

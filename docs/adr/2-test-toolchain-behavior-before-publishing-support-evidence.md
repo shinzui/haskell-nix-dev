@@ -1,0 +1,62 @@
+# Test toolchain behavior before publishing support evidence
+
+Status: Accepted policy; native behavior and fresh-worker observations pending.
+
+Date: 2026-10-17
+
+## Context
+
+Bundle realization proves that outputs exist. It does not prove that GHC can link
+a program, Cabal can build offline, a compiler's boot Cabal can run Custom Setup,
+or HLS can load a project and answer an editor request. Cabal executable and boot
+library format support are different observations. An HLS version command cannot
+exercise project loading or type checking.
+
+## Decision
+
+Derive smoke checks and required CI jobs from the existing toolchain policy.
+Preserve bundle checks and exact tool recipes. Tiny fixtures use the shipped
+compiler, compiler-provided packages and Cabal executable with an empty HOME,
+disabled package environment and no active repositories. Compile Custom Setup
+against the compiler's registered Cabal library. Probe 3.14, 3.16 and an impossible
+future format; unsupported formats must fail for their format requirement.
+
+Use the pinned HLS direct cradle and explicit server/compiler paths. A bounded
+framed LSP client initializes, opens a source document, requires an Int hover,
+changes the document to an incompatible value, requires the resulting type error,
+and shuts down. Broken cradles, wrong compilers, empty hover, malformed messages,
+server exits and timeouts cannot pass. Compiler-only cells explicitly record HLS
+as unavailable. Controlled fake-server tests validate the harness; native sessions
+with actual HLS remain separate acceptance.
+
+Behavior receipts bind exact capability contexts and retain original Nix build
+logs. Collection and verification do not build tools or fetch CI state during
+flake evaluation. The source revision identifies the observation; tool derivations
+remain independent of tests, receipts and CI metadata. Unknown evidence stays
+unknown until a complete matching receipt is supplied to the capability constructor.
+
+CI publishes through the existing Cachix action synchronously, then starts separate
+retrieval jobs. Required bundle/HLS paths must initially be absent. Retrieve exact
+outputs with local builds disabled and the intended cache configured explicitly;
+an actual miss fails. Never delete outputs or clear a user's store to manufacture
+freshness. Retain worker identities, absence observations, the command and final
+Nix metadata separately from behavior evidence. A warm worker cannot establish
+fresh retrieval. Explicit independent empty stores may supply qualified local
+retrieval observations without claiming a hosted CI run.
+
+## Consequences
+
+A policy addition creates a required CI cell or a missing-runner failure. Available
+unrequired platforms retain unknown tested status. User-selected translated Linux
+execution may provide qualified target behavior, with its translation and guest
+limits recorded explicitly. No translated timing becomes physical-x86 performance.
+
+No compiler, HLS, Cabal or nixpkgs update is required. Strict probes run in checks
+and designated CI. Ordinary consumer shells continue using the existing tools.
+
+## Validation
+
+The Python tests cover incomplete/stale observations, absent runner coverage,
+cache false passes and framed protocol failures. Native smoke checks, exact tool
+identity comparisons and separate retrieval receipts are required before completing
+[plan 5](../plans/5-exercise-ghc-cabal-and-hls-in-toolchain-compatibility-checks.md).

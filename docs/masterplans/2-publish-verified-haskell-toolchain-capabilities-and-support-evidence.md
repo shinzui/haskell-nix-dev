@@ -64,7 +64,7 @@ The independent channel follow-ons are `mori://shinzui/haskell-nix/plans/19-pre-
 | # | Title | Path | Hard Deps | Soft Deps | Status |
 |---|-------|------|-----------|-----------|--------|
 | 4 | Publish compiler capabilities and an explicit platform support matrix | docs/plans/4-publish-compiler-capabilities-and-an-explicit-platform-support-matrix.md | None | None | Complete |
-| 5 | Exercise GHC Cabal and HLS in toolchain compatibility checks | docs/plans/5-exercise-ghc-cabal-and-hls-in-toolchain-compatibility-checks.md | EP-4 | None | Not Started |
+| 5 | Exercise GHC Cabal and HLS in toolchain compatibility checks | docs/plans/5-exercise-ghc-cabal-and-hls-in-toolchain-compatibility-checks.md | EP-4 | None | In Progress |
 
 ## Dependency Graph
 
@@ -90,9 +90,9 @@ The lasting boundaries belong in the children’s ADRs. The compiler/tooling fla
 ## Progress
 
 - [x] (2026-10-17) Reconcile compiler policy, cross-repository ownership, scoped publication and accepted Apple Silicon evidence.
-- [ ] Accept native Linux capability execution and the dependent behavioral verification/integration gates.
+- [ ] Accept the behavioral verification and separate fresh-worker retrieval/integration gates.
 
-Plan 4 is Complete. All 25 policy fixtures pass on Apple Silicon and in the user-selected translated x86 Linux Apple guest. Actual Linux tool/bundle identities match the migration record; all prior shell/consumer contracts remain valid. The qualified guest execution is retained in [Linux evidence](../evidence/toolchain-capability-linux.json). Plan 5 is now eligible and remains Not Started until its smoke implementation begins. Existing bundles realize without establishing runtime GHC/Cabal/Setup/HLS behavior or fresh-worker cache evidence.
+Plan 4 is Complete. All 25 policy fixtures pass on Apple Silicon and in the user-selected translated x86 Linux Apple guest. Actual Linux tool/bundle identities match the migration record; all prior shell/consumer contracts remain valid. The qualified guest execution is retained in [Linux evidence](../evidence/toolchain-capability-linux.json). Plan 5 is In Progress: offline/compiler/Setup/LSP fixtures, policy-derived CI and exact receipt validation are implemented in the working tree. Eleven controlled Python tests pass; native smoke and separate fresh-worker gates remain unaccepted. Existing bundles realize without establishing runtime GHC/Cabal/Setup/HLS behavior or fresh-worker cache evidence.
 
 ## Surprises & Discoveries
 

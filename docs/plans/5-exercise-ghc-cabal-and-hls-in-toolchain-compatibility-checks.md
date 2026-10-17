@@ -23,6 +23,11 @@ provenance:
       at: 2026-10-14T17:32:37Z
       mode: "update"
       note: "Add cross-repository umbrella coordination and scoped Mori publication without changing implementation ownership."
+    - model: "gpt-6.1-sol"
+      harness: "codex-cli"
+      at: 2026-10-17T17:56:41Z
+      mode: "implement"
+      note: "Begin offline GHC/Cabal/Setup and framed HLS smoke probes, exact receipt validation and policy-derived CI; native and fresh-worker outcomes remain pending."
 ---
 
 # Exercise GHC Cabal and HLS in toolchain compatibility checks
@@ -39,6 +44,8 @@ This is the second child of [the toolchain evidence master plan](../masterplans/
 ## Progress
 
 
+2026-10-17 implementation started: additive policy-derived smoke outputs now stage direct GHC, isolated offline Cabal, boot-Cabal Custom Setup format probes and a bounded framed HLS session with a deliberately broken cradle. Eleven Python tests pass, covering stale identities, missing probes/formats/runners, incomplete cache claims and protocol failures. These are implementation and controlled protocol results; actual native smoke and fresh-worker retrieval remain pending. Compiler work is deferred while the independent channel EP-18 paired campaign runs on this host. CI discovery and dependent post-publication retrieval jobs are prepared but have not run. No compiler, Cabal, HLS or input pin changed.
+
 - [ ] M1: Add meaningful GHC, Cabal, and Setup fixtures and positive/negative probes.
 - [ ] M2: Exercise a real HLS editor session wherever HLS is declared available.
 - [ ] M3: Generate CI coverage from policy and publish behavior/cache receipts.
@@ -47,7 +54,7 @@ This is the second child of [the toolchain evidence master plan](../masterplans/
 ## Surprises & Discoveries
 
 
-No new execution results are available. Source inspection found bundle-only checks; existing documentation records a GHC 9.12 HLS profiling workaround and unavailable GHC 9.14 HLS.
+Mori dependency lookup still fails because its database is absent. The pinned HLS 2.13.0.0 configuration documentation and Cabal 3.16.1.0 format source were fetched directly from their upstream tags into a scoped temporary directory. The direct cradle avoids a network solver and distinguishes the compiler boot Cabal library from the Cabal executable. The new artifact-upload action is pinned to the verified upstream v7.0.2 release commit after inspecting its declared inputs; existing actions are unchanged. Actual format and editor observations remain pending native execution.
 
 ## Decision Log
 
@@ -64,7 +71,7 @@ No new execution results are available. Source inspection found bundle-only chec
 ## Outcomes & Retrospective
 
 
-Planning only. Behavioral checks, published receipts, and fresh-worker evidence are pending.
+Implementation is in progress. Offline fixture and protocol/receipt machinery is prepared; eleven controlled Python tests pass. Native tool execution, exact unchanged-tool identity validation, published receipts and separate fresh-worker evidence remain pending.
 
 ## Context and Orientation
 

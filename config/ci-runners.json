@@ -1,0 +1,4 @@
+{
+  "aarch64-darwin": "macos-14",
+  "x86_64-linux": "ubuntu-latest"
+}
