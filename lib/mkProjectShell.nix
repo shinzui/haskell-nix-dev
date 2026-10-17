@@ -84,6 +84,20 @@ pkgs.mkShell {
   buildInputs = extraBuildInputs;
   shellHook = ''
     export LANG=en_US.UTF-8
+    # Haskell build tools (including HLS) can propagate bare GHC onto PATH.
+    # Keep their closures unchanged while selecting this scope's wrapper.
+    projectShellPath=
+    projectShellOldIfs=$IFS
+    IFS=:
+    for projectShellEntry in $PATH; do
+      case "$projectShellEntry" in
+        ${lib.escapeShellArg "${compiler}/bin"}|${lib.escapeShellArg (builtins.dirOf environment.NIX_GHC)}) ;;
+        *) projectShellPath="''${projectShellPath:+$projectShellPath:}$projectShellEntry" ;;
+      esac
+    done
+    IFS=$projectShellOldIfs
+    export PATH=${lib.escapeShellArg (builtins.dirOf environment.NIX_GHC)}:"$projectShellPath"
+    unset projectShellPath projectShellOldIfs projectShellEntry
   '' + shellHook;
   passthru = {
     compilerKey = key;

@@ -66,3 +66,11 @@ The channel owns retained-runtime selection/ownership validation and diagnostic
 context removal. Its full decision is at `mori://shinzui/haskell-nix`, project-relative
 `docs/adr/9-build-project-shells-from-the-checked-retained-scope.md` (artifact-level URI pending).
 Project-shell identity checks do not imply toolchain smoke or fresh-worker evidence.
+
+Real project-shell entry with HLS can inherit the selected bare compiler through
+transitive tool inputs. After inherited hooks, the generic helper removes that
+bare compiler bin and duplicate scoped-wrapper bin entries, prepends the supplied
+scope's compiler wrapper, and then runs the caller hook. Compiler/HLS recipes stay
+unchanged. The channel's HLS-enabled native regression runs on both systems under
+`mori://shinzui/haskell-nix/plans/20-build-project-development-shells-from-retained-runtime-package-sets`;
+its project-relative `docs/evidence/ep20/hls-enabled-shell-entry.json` has an artifact-level URI pending.
