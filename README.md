@@ -251,3 +251,44 @@ Silicon and in the user-selected amd64 Apple Linux guest. The Linux receipt reco
 Apple translation and guest sandbox/syscall-filter limits. Unchanged tool/bundle
 identities and successful policy fixtures do not establish GHC/Cabal/Setup/HLS
 smoke behavior or fresh-worker cache retrieval; those observations remain unknown.
+
+
+## Project shells using a caller's package scope
+
+`lib.<system>.mkProjectShell` is an additive helper for a project-owned Haskell
+scope. It infers the declared compiler cell from the scope's actual compiler and
+keeps the existing Cabal/HLS components. The generic API is coordinated by
+`mori://shinzui/haskell-nix/plans/20-build-project-development-shells-from-retained-runtime-package-sets`;
+the toolchain has no reverse input on that channel.
+
+```nix
+let
+  hs = pkgs.haskell.packages.ghc9124.override {
+    overrides = final: _: {
+      my-application = final.callCabal2nix "my-application" ./my-application { };
+    };
+  };
+in inputs.haskell-nix-dev.lib.${system}.mkProjectShell {
+  inherit pkgs;
+  haskellPackages = hs;
+  packages = selected: [ selected.my-application ];
+  extraNativeBuildInputs = [ pkgs.jq ];
+  extraBuildInputs = [ pkgs.zlib ];
+  inputsFrom = [ (pkgs.mkShell { shellHook = "echo inherited-tools"; }) ];
+  shellHook = "echo project-ready";
+}
+```
+
+The helper uses `shellFor`'s compiler wrapper, forwards scoped compiler/locale
+variables and preserves inherited dependency classes and hooks. `withHls` defaults
+to the selected cell's availability; explicit unavailable HLS is an error. It rejects
+empty or foreign package selections, mismatching native inputs, and extra/inherited
+bare or wrapped compilers. Match the pinned package-set version and operative
+compiler/native tool identities; equivalent source path aliases are accepted.
+The existing `mkDevShell` interface and its unavailable-HLS behavior are unchanged.
+
+HLS remains the independent shipped component when project dependencies change.
+Identity checks do not establish an HLS editor session. The channel's retained
+runtime wrapper adds complete selection/ownership guards and diagnostic identities;
+its decision is recorded at `mori://shinzui/haskell-nix`, project-relative
+`docs/adr/9-build-project-shells-from-the-checked-retained-scope.md` (artifact-level URI pending).

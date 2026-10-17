@@ -100,6 +100,13 @@
               '' + shellHook;
             };
 
+          mkProjectShell = import ./lib/mkProjectShell.nix {
+            lib = pkgs.lib;
+            inherit system toolchains;
+            pinnedPkgs = pkgs;
+            policyCells = toolchainPolicy.systems.${system}.compilers;
+          };
+
           mkShellForGhc = ghc: mkDevShell { inherit ghc; };
 
           # A single buildable derivation per GHC bundling compiler + cabal (+ HLS where shipped),
@@ -127,7 +134,7 @@
           formatter = treefmtEval.config.build.wrapper;
 
           lib = {
-            inherit mkDevShell toolchainCapabilities;
+            inherit mkDevShell mkProjectShell toolchainCapabilities;
             ghcVersions = toolchains;
             inherit defaultGhc;
           };
@@ -145,6 +152,7 @@
           checks = pkgs.lib.mapAttrs'
             (ghc: bundle: pkgs.lib.nameValuePair "toolchain-${ghc}" bundle)
             bundles // {
+            project-shell-contract = import ./checks/project-shell-contract.nix { inherit pkgs; };
             toolchain-policy = import ./checks/toolchain-policy.nix { inherit pkgs; };
           };
         });

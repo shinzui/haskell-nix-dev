@@ -56,3 +56,13 @@ sandbox/syscall-filter settings rather than presenting translated execution as
 physical-x86 performance. The policy fixtures exercise declarations/evidence
 validation only; realizing unchanged bundles does not prove runtime smoke behavior
 or fresh-worker substitution. Those separate gates remain required under plan 5.
+
+
+The additive project-shell API consumes a caller-owned Haskell scope and infers
+its compiler from actual derivation identity. It binds compatible existing tooling,
+keeps HLS independent and preserves legacy bare shells. Matching operative native
+inputs and declared version/system avoids rejecting equivalent source path aliases.
+The channel owns retained-runtime selection/ownership validation and diagnostic
+context removal. Its full decision is at `mori://shinzui/haskell-nix`, project-relative
+`docs/adr/9-build-project-shells-from-the-checked-retained-scope.md` (artifact-level URI pending).
+Project-shell identity checks do not imply toolchain smoke or fresh-worker evidence.
