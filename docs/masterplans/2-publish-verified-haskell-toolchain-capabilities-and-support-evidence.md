@@ -84,7 +84,7 @@ The lasting boundaries belong in the children’s ADRs. The compiler/tooling fla
 
 ## Progress
 
-Plan 4 is In Progress. Its pure policy and 24 native Apple Silicon fixtures pass. Legacy tools, bundles and shells retain their derivations on all three systems. Channel discovery and documentation are implemented. Native Linux policy-check execution is blocked by the configured builder’s missing SSH key; plan 4 remains unfinished and plan 5 remains Not Started under its whole-child prerequisite. Existing bundles realize on both CI systems, without establishing fresh-worker cache or behavioral evidence.
+Plan 4 is In Progress. Its pure policy and 25 native Apple Silicon fixtures pass. Legacy tools, bundles and shells retain their derivations on all three systems. Channel discovery and documentation are implemented. Native Linux policy-check execution is blocked by the configured builder’s missing SSH key; plan 4 remains unfinished and plan 5 remains Not Started under its whole-child prerequisite. Existing bundles realize on both CI systems, without establishing fresh-worker cache or behavioral evidence.
 
 ## Surprises & Discoveries
 

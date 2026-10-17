@@ -65,6 +65,11 @@ let
       };
     };
   };
+  unavailableArguments = arguments // { policy = changeCell { available = false; ciRequired = false; }; };
+  unavailableContext = (capabilities unavailableArguments).compilers.ghc9141.context;
+  unavailableObserved = (capabilities (unavailableArguments // {
+    evidence.ghc9141.behavioral = behavioral // { context = unavailableContext; };
+  })).compilers.ghc9141;
   results = {
     cacheConfigurationMatchesAdvertised =
       (import ../flake.nix).nixConfig.extra-substituters == [ (import ../config/cache.nix).url ]
@@ -105,6 +110,8 @@ let
     incompleteSetup = (observed {
       behavioral = behavioral // { observations = { }; };
     }).behaviorEvidence.status == "unknown";
+    unavailableCannotClaimBehavior = unavailableObserved.behaviorEvidence.status == "unknown"
+      && unavailableObserved.setupCabalVersion == null;
   };
   failures = builtins.filter (name: !results.${name}) (builtins.attrNames results);
 in

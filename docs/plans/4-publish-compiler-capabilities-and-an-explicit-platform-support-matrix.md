@@ -51,7 +51,7 @@ This is the first child of [the toolchain evidence master plan](../masterplans/2
 ## Surprises & Discoveries
 
 
-2026-10-17: The policy check passes 24 native Apple Silicon cases. Actual compiler, Cabal, HLS, bundle and legacy shell derivations are unchanged on all three declared systems. Both compiler bundles realize on Apple Silicon and x86 Linux through existing paths or Cachix substitution with local builds disabled. This is not fresh-worker cache evidence. The legacy consumer fixture and channel discovery both evaluate. [Migration evidence](../evidence/toolchain-capability-migration.json).
+2026-10-17: The policy check passes 25 native Apple Silicon cases. Actual compiler, Cabal, HLS, bundle and legacy shell derivations are unchanged on all three declared systems. Both compiler bundles realize on Apple Silicon and x86 Linux through existing paths or Cachix substitution with local builds disabled. This is not fresh-worker cache evidence. The legacy consumer fixture and channel discovery both evaluate. [Migration evidence](../evidence/toolchain-capability-migration.json).
 
 Native x86 Linux execution of the new policy check is blocked: the configured builder key `/etc/nix/builder_ed25519` is absent and SSH authentication fails. M2 retains that native gate; a locally evaluated Linux derivation or a substituted bundle cannot satisfy it. M3 code, documentation and ADR are implemented; final acceptance awaits M2.
 

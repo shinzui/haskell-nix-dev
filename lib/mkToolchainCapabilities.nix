@@ -55,7 +55,7 @@ let
       required = [ "ghc-direct" "cabal-offline" "custom-setup" ]
         ++ lib.optional cell.hlsAvailable "hls-session";
       behavioral = supplied.behavioral or null;
-      behaviorMatches = matches "behavioral" behavioral
+      behaviorMatches = cell.available && matches "behavioral" behavioral
         && (behavioral.status or null) == "passed"
         && builtins.isAttrs (behavioral.probes or null)
         && builtins.isAttrs (behavioral.observations or null)
