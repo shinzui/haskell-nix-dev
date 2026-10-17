@@ -84,6 +84,9 @@ The lasting boundaries belong in the children’s ADRs. The compiler/tooling fla
 
 ## Progress
 
+- [x] (2026-10-17) Reconcile compiler policy, cross-repository ownership, scoped publication and accepted Apple Silicon evidence.
+- [ ] Accept native Linux capability execution and the dependent behavioral verification/integration gates.
+
 Plan 4 is In Progress. Its pure policy and 25 native Apple Silicon fixtures pass. Legacy tools, bundles and shells retain their derivations on all three systems. Channel discovery and documentation are implemented. Native Linux policy-check execution is blocked by the configured builder’s missing SSH key; plan 4 remains unfinished and plan 5 remains Not Started under its whole-child prerequisite. Existing bundles realize on both CI systems, without establishing fresh-worker cache or behavioral evidence.
 
 ## Surprises & Discoveries

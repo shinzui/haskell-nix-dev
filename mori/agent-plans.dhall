@@ -9,7 +9,7 @@ in  AgentPlans.AgentPlansCatalog::{
       [ AgentPlans.ExposedPlan::{
         , kind = AgentPlans.PlanKind.MasterPlan
         , file = "docs/masterplans/2-publish-verified-haskell-toolchain-capabilities-and-support-evidence.md"
-        , status = AgentPlans.PlanStatus.NotStarted
+        , status = AgentPlans.PlanStatus.InProgress
         , owner = None Text
         , summary = None Text
         , dependencies =
