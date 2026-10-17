@@ -28,6 +28,11 @@ provenance:
       at: 2026-10-17T05:02:30Z
       mode: "implement"
       note: "Implement pure policy and capability metadata while preserving toolchain identities."
+    - model: "gpt-6.1-sol"
+      harness: "codex-cli"
+      at: 2026-10-17T15:25:18Z
+      mode: "implement"
+      note: "Accept unchanged capability identities and qualified Linux policy execution in the user-selected Apple guest; preserve unknown smoke and cache claims."
 ---
 
 # Publish compiler capabilities and an explicit platform support matrix
@@ -45,17 +50,19 @@ This is the first child of [the toolchain evidence master plan](../masterplans/2
 
 
 - [x] (2026-10-17 UTC) M1: Define and validate the declarative policy without changing existing toolchains.
-- [ ] M2: Export per-system capabilities and verify old API and derivation identities.
-- [ ] M3: Migrate compiler-name discovery in the channel, document evidence semantics, and record the ADR.
+- [x] (2026-10-17) M2: Export per-system capabilities and preserve old tool/bundle/shell identities; all 25 policy fixtures pass on Apple Silicon and in the user-selected translated x86 Linux Apple guest. [Linux evidence](../evidence/toolchain-capability-linux.json).
+- [x] (2026-10-17) M3: Channel discovery, legacy consumer/shell, documentation and ADR pass without lock/pin changes. [Migration evidence](../evidence/toolchain-capability-migration.json), [current consumer/Linux evidence](../evidence/toolchain-capability-linux.json).
 
 ## Surprises & Discoveries
 
 
 2026-10-17: The policy check passes 25 native Apple Silicon cases. Actual compiler, Cabal, HLS, bundle and legacy shell derivations are unchanged on all three declared systems. Both compiler bundles realize on Apple Silicon and x86 Linux through existing paths or Cachix substitution with local builds disabled. This is not fresh-worker cache evidence. The legacy consumer fixture and channel discovery both evaluate. [Migration evidence](../evidence/toolchain-capability-migration.json).
 
-Native x86 Linux execution of the new policy check is blocked: the configured builder key `/etc/nix/builder_ed25519` is absent and SSH authentication fails. M2 retains that native gate; a locally evaluated Linux derivation or a substituted bundle cannot satisfy it. M3 code, documentation and ADR are implemented; final acceptance awaits M2.
+The earlier configured-builder attempt was blocked by an absent SSH identity. At the user’s request, the existing Apple guest now executes the Linux policy check: all 25 cases pass and both unchanged bundles realize. Actual compiler/Cabal/HLS/bundle identities match the migration receipt; capability behavior/cache/Setup observations remain unknown. [Linux evidence](../evidence/toolchain-capability-linux.json) records the exact archived revision, amd64 translation, independent store and guest sandbox/syscall-filter limits. This is executed target-Linux policy evidence, with no physical-x86 performance or fresh-worker cache claim.
 
 ## Decision Log
+
+2026-10-17: Use the user-selected persistent Apple Linux guest for the remaining target-Linux policy execution, following the accepted producer precedent at `mori://shinzui/haskell-nix/plans/9-generate-the-nix-package-set-from-the-cohort-freeze-and-guard-version-parity`. Preserve host configuration and tool recipes. Record translation and guest sandbox/syscall-filter limits; reserve runtime smoke and fresh-worker claims for plan 5.
 
 2026-10-17: Preserve the flake parser’s literal `nixConfig` and mirror its advertised cache data in `config/cache.nix`, with a fixture preventing drift. Keep receipts outside tool derivations. The channel prefers the new system-independent policy and retains an explicit legacy adapter for already pinned toolchain revisions; test the new contract through a local override without changing locks.
 
@@ -72,7 +79,7 @@ Native x86 Linux execution of the new policy check is blocked: the configured bu
 ## Outcomes & Retrospective
 
 
-The additive policy/capability API, legacy compatibility fixture, channel discovery adapter, documentation and [ADR 1](../adr/1-publish-declared-toolchain-support-separately-from-evidence.md) are implemented. No compiler/tool pins or build identities changed. M1 is accepted; M2 and final child acceptance await native Linux validation. Behavioral and fresh-worker cache evidence remain unknown and belong to plan 5.
+The additive policy/capability API, legacy compatibility fixture, channel discovery adapter, documentation and [ADR 1](../adr/1-publish-declared-toolchain-support-separately-from-evidence.md) are implemented. No compiler/tool pins or build identities changed. All three milestones are accepted. The remaining Linux check executes successfully in the user-selected Apple guest, with qualified translation/settings recorded and unchanged identities verified. Behavioral and fresh-worker cache evidence remain unknown and belong to plan 5.
 
 ## Context and Orientation
 

@@ -27,6 +27,11 @@ provenance:
       at: 2026-10-17T05:02:30Z
       mode: "implement"
       note: "Start capability contract delivery under the cross-repository umbrella."
+    - model: "gpt-6.1-sol"
+      harness: "codex-cli"
+      at: 2026-10-17T15:25:18Z
+      mode: "implement"
+      note: "Complete plan 4 after qualified Linux execution and unblock the behavioral verification child."
 ---
 
 # Publish verified Haskell toolchain capabilities and support evidence
@@ -58,7 +63,7 @@ The independent channel follow-ons are `mori://shinzui/haskell-nix/plans/19-pre-
 
 | # | Title | Path | Hard Deps | Soft Deps | Status |
 |---|-------|------|-----------|-----------|--------|
-| 4 | Publish compiler capabilities and an explicit platform support matrix | docs/plans/4-publish-compiler-capabilities-and-an-explicit-platform-support-matrix.md | None | None | In Progress |
+| 4 | Publish compiler capabilities and an explicit platform support matrix | docs/plans/4-publish-compiler-capabilities-and-an-explicit-platform-support-matrix.md | None | None | Complete |
 | 5 | Exercise GHC Cabal and HLS in toolchain compatibility checks | docs/plans/5-exercise-ghc-cabal-and-hls-in-toolchain-compatibility-checks.md | EP-4 | None | Not Started |
 
 ## Dependency Graph
@@ -87,7 +92,7 @@ The lasting boundaries belong in the children’s ADRs. The compiler/tooling fla
 - [x] (2026-10-17) Reconcile compiler policy, cross-repository ownership, scoped publication and accepted Apple Silicon evidence.
 - [ ] Accept native Linux capability execution and the dependent behavioral verification/integration gates.
 
-Plan 4 is In Progress. Its pure policy and 25 native Apple Silicon fixtures pass. Legacy tools, bundles and shells retain their derivations on all three systems. Channel discovery and documentation are implemented. Native Linux policy-check execution is blocked by the configured builder’s missing SSH key; plan 4 remains unfinished and plan 5 remains Not Started under its whole-child prerequisite. Existing bundles realize on both CI systems, without establishing fresh-worker cache or behavioral evidence.
+Plan 4 is Complete. All 25 policy fixtures pass on Apple Silicon and in the user-selected translated x86 Linux Apple guest. Actual Linux tool/bundle identities match the migration record; all prior shell/consumer contracts remain valid. The qualified guest execution is retained in [Linux evidence](../evidence/toolchain-capability-linux.json). Plan 5 is now eligible and remains Not Started until its smoke implementation begins. Existing bundles realize without establishing runtime GHC/Cabal/Setup/HLS behavior or fresh-worker cache evidence.
 
 ## Surprises & Discoveries
 
@@ -95,6 +100,8 @@ Plan 4 is In Progress. Its pure policy and 25 native Apple Silicon fixtures pass
 The additive metadata contract preserves tool derivations. The current worker can substitute Linux bundles but cannot execute the new Linux check because the configured SSH key is missing. Substitution, native behavior and fresh-worker cache verification remain distinct claims.
 
 ## Decision Log
+
+2026-10-17: The user selected the existing Apple Linux guest to execute the remaining policy fixtures. Record its translation and guest sandbox/syscall-filter limits explicitly, preserving host configuration and compiler recipes. This closes plan 4’s target-execution gate without claiming the separate smoke or fresh-worker outcomes owned by plan 5.
 
 
 2026-10-14: Publish this effort document to Mori and coordinate with `mori://shinzui/haskell-nix/masterplans/4-coordinate-horizon-inspired-haskell-nix-performance-and-reliability-improvements` through an Integration relationship. Retain this repository's local master/child hierarchy, existing intention, and implementation contract.
@@ -109,7 +116,7 @@ The additive metadata contract preserves tool derivations. The current worker ca
 ## Outcomes & Retrospective
 
 
-The policy/capability contract and ADR 1 are implemented; plan 4 awaits its native Linux acceptance. Native behavioral probes, CI changes and fresh-worker cache receipts remain under plan 5. Complete this master plan only when both children meet their acceptance, required systems have separate native behavior and fresh-worker retrieval evidence, and durable decisions have been distilled into ADRs.
+The policy/capability contract, unchanged identities, legacy/channel integration and qualified Linux policy execution are accepted; plan 4 and ADR 1 are complete. Native behavioral probes, CI changes and fresh-worker cache receipts remain under plan 5. Complete this master plan only when both children meet their acceptance, required systems have separate native behavior and fresh-worker retrieval evidence, and durable decisions have been distilled into ADRs.
 
 ## Revision Notes
 

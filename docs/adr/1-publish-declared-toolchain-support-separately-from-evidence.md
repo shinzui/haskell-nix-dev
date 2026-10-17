@@ -49,3 +49,10 @@ nonfresh or incomplete cache claims. Before/after identity snapshots and the
 legacy consumer fixture verify API compatibility. Native runtime and cache probes
 belong to [plan 5](../plans/5-exercise-ghc-cabal-and-hls-in-toolchain-compatibility-checks.md);
 their results are not implied by this decision.
+
+User-selected Apple Linux guests can supply explicitly qualified target-Linux
+execution evidence. Record the image, translation, independent store and guest
+sandbox/syscall-filter settings rather than presenting translated execution as
+physical-x86 performance. The policy fixtures exercise declarations/evidence
+validation only; realizing unchanged bundles does not prove runtime smoke behavior
+or fresh-worker substitution. Those separate gates remain required under plan 5.
