@@ -30,7 +30,11 @@ as unavailable. Controlled fake-server tests validate the harness; native sessio
 with actual HLS remain separate acceptance.
 
 Behavior receipts bind exact capability contexts and retain original Nix build
-logs. Collection and verification do not build tools or fetch CI state during
+logs. Discard Nix string contexts from serialized diagnostic capability records:
+`drvPath` context carries `allOutputs = true` and can request unrelated build-time
+outputs. The check declares its exact compiler/Cabal/HLS components directly;
+diagnostic identities must not add realization dependencies. Copy fixture files
+into writable temporary directories without preserving read-only store permissions. Collection and verification do not build tools or fetch CI state during
 flake evaluation. The source revision identifies the observation; tool derivations
 remain independent of tests, receipts and CI metadata. Unknown evidence stays
 unknown until a complete matching receipt is supplied to the capability constructor.

@@ -63,7 +63,8 @@ def main():
     if run([direct / "program"]).stdout.strip() != "toolchain-ok":
         raise ValueError("Direct program returned the wrong result")
     simple = root / "simple"
-    shutil.copytree(args.fixtures / "simple", simple)
+    simple.mkdir()
+    shutil.copyfile(args.fixtures / "simple/toolchain-simple.cabal", simple / "toolchain-simple.cabal")
     shutil.copyfile(args.fixtures / "Main.hs", simple / "Main.hs")
     (simple / "cabal.project").write_text("packages: .\nactive-repositories: :none\nwrite-ghc-environment-files: never\n")
     common = ["--offline", "--with-compiler=" + ghc, "--with-hc-pkg=" + ghc_pkg]
@@ -74,7 +75,8 @@ def main():
     executable_formats = {"3.14": "passed"}
     for format_version in ("3.16", "99.0"):
         work = root / ("simple-" + format_version)
-        shutil.copytree(args.fixtures / "simple", work)
+        work.mkdir()
+        shutil.copyfile(args.fixtures / "simple/toolchain-simple.cabal", work / "toolchain-simple.cabal")
         shutil.copyfile(args.fixtures / "Main.hs", work / "Main.hs")
         metadata = work / "toolchain-simple.cabal"
         metadata.write_text(metadata.read_text().replace("cabal-version: 3.14", "cabal-version: " + format_version))

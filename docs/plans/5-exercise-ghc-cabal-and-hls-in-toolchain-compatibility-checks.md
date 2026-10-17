@@ -54,6 +54,8 @@ This is the second child of [the toolchain evidence master plan](../masterplans/
 
 ## Surprises & Discoveries
 
+2026-10-17 native preflight: the first Apple Silicon and translated Linux checks stopped before Cabal because copying a store-backed fixture directory preserved read-only permissions. Stage explicit files in writable builder temporary directories. Serialized capability records also retain `allOutputs = true` string contexts for all four tools, causing diagnostic identities to request extra realizations. A direct `builtins.getContext` query confirms those contexts disappear after discarding diagnostic string context; actual tools remain explicit inputs. Neither failed attempt is accepted as a complete smoke result. Both fixes require native reruns.
+
 
 Mori dependency lookup still fails because its database is absent. The pinned HLS 2.13.0.0 configuration documentation and Cabal 3.16.1.0 format source were fetched directly from their upstream tags into a scoped temporary directory. The direct cradle avoids a network solver and distinguishes the compiler boot Cabal library from the Cabal executable. The new artifact-upload action is pinned to the verified upstream v7.0.2 release commit after inspecting its declared inputs; existing actions are unchanged. Actual format and editor observations remain pending native execution.
 
