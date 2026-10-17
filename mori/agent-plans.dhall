@@ -30,7 +30,7 @@ in  AgentPlans.AgentPlansCatalog::{
       , AgentPlans.ExposedPlan::{
         , kind = AgentPlans.PlanKind.ExecPlan
         , file = "docs/plans/4-publish-compiler-capabilities-and-an-explicit-platform-support-matrix.md"
-        , status = AgentPlans.PlanStatus.NotStarted
+        , status = AgentPlans.PlanStatus.InProgress
         , owner = None Text
         , summary = None Text
         , dependencies = [] : List AgentPlans.PlanDependency.Type

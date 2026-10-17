@@ -17,9 +17,10 @@ consumers."
 | `ghc9124`     | 9.12.4  | `ghc`, `cabal`, `haskell-language-server` | the default |
 | `ghc9141`     | 9.14.1  | `ghc`, `cabal`         | secondary, via `nix develop .#ghc9141`; **no HLS** (see below) |
 
-The canonical list lives in `flake.nix` as `supportedGhcs`, with `defaultGhc = "ghc9124"`.
-The subset that ships HLS lives in `hlsGhcs`. Adding or removing a version, or enabling HLS
-for one, is a one-line change to those lists.
+The canonical declaration lives in `config/toolchain-policy.nix`. It records compiler
+versions, the default, and availability, HLS availability and CI requirements per system.
+Both compilers are CI-required on Apple Silicon and x86 Linux. The aarch64 Linux outputs
+are available but have no required CI worker.
 
 HLS is built with library profiling disabled on `ghcide` and the `hls-*` packages (profiling
 is useless for an editor backend and triggers a GHC 9.12.4 compiler panic when enabled).
@@ -30,8 +31,8 @@ nixpkgs: its dependency closure carries many stale upper bounds (`base < 4.22`,
 packages, and at least one (`Cabal-syntax`) resists `doJailbreak` because a Hackage cabal-file
 revision re-imposes the bound. The GHC 9.14.1 *compiler* and `cabal` are fine and cached, so
 `ghc9141` is provided as a compiler+cabal toolchain — enough to build and test libraries
-against 9.14 — without HLS. Add `ghc9141` to `hlsGhcs` once nixpkgs ships a buildable 9.14
-HLS. See `docs/plans/1-base-flake-providing-multi-version-ghc-hls-and-cabal.md` for the full
+against 9.14 — without HLS. Enable HLS for `ghc9141` in the policy once the pinned
+dependency set provides a verified build. See `docs/plans/1-base-flake-providing-multi-version-ghc-hls-and-cabal.md` for the full
 rationale.
 
 ## Using it directly in this repo
@@ -133,11 +134,25 @@ consumer graph**. Bumping `flake-parts` or `pre-commit-hooks` for every consumer
 
 ## Consumer API
 
-All outputs are namespaced per `system` (e.g. `aarch64-darwin`):
+Discover the declaration without choosing a platform, and inspect actual tool identities
+for a particular platform:
+
+```bash
+nix eval --json .#lib.toolchainPolicy
+nix eval --json .#lib.aarch64-darwin.toolchainCapabilities
+nix eval --json .#lib.x86_64-linux.toolchainCapabilities
+```
+
+`lib.toolchainPolicy` is system-independent. The other outputs are namespaced per
+`system` (e.g. `aarch64-darwin`):
+
+- `lib.${system}.toolchainCapabilities` — JSON-only declarations, actual tool versions,
+  derivations and outputs, the advertised cache configuration, and separate behavioral
+  and cache evidence states. Missing or mismatched evidence is `unknown`.
 
 - `lib.${system}.defaultGhc : String` — the default GHC attribute (`"ghc9124"`).
 - `lib.${system}.ghcVersions : AttrSet` — maps each supported GHC attribute to
-  `{ ghc; compiler; hls; cabal; }`. `hls` is `null` for GHCs not in `hlsGhcs` (currently
+  `{ ghc; compiler; hls; cabal; }`. `hls` is `null` where policy disables HLS (currently
   `ghc9141`).
 - `lib.${system}.mkDevShell { ghc ? defaultGhc, extraNativeBuildInputs ? [], withHls ? <hls shipped for ghc>, shellHook ? "" }`
   — returns a `pkgs.mkShell` with that GHC's compiler, `cabal`, optional HLS, plus the
@@ -150,6 +165,21 @@ All outputs are namespaced per `system` (e.g. `aarch64-darwin`):
   toolchain bundles (compiler + cabal, plus HLS for GHCs in `hlsGhcs`).
 - `checks.${system}.toolchain-<ghcName>` — same derivations, so `nix flake check` builds them.
 - `formatter.${system}` — a treefmt wrapper enabling `nix fmt`.
+
+`available` means a toolchain can be selected; `ciRequired` declares the intended CI
+matrix. Neither means native behavior was tested. A matching behavioral receipt must
+cover direct GHC compilation, an offline Cabal build, Custom Setup, and an editor session
+where HLS is shipped. The Cabal executable version does not establish the version of the
+Cabal library used by Custom Setup: `setupCabalVersion` and `setupSupportedFormats`
+remain null until a complete matching native receipt supplies those observations.
+
+Cache configuration advertises a substituter and public key. `cacheEvidence` becomes
+passed only with a separate matching receipt from a fresh native worker that initially
+lacks the required bundle/HLS outputs and substitutes them with local builds disabled.
+A warm local build or a successful upload does not establish that claim. Receipts bind
+the source and nixpkgs revisions, system, compiler key, effective tool recipe digest,
+derivations and outputs. Stale receipts become unknown. These records are descriptive
+and never enter the tool derivations. See [the decision](docs/adr/1-publish-declared-toolchain-support-separately-from-evidence.md).
 
 ## Binary cache
 

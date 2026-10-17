@@ -22,6 +22,11 @@ provenance:
       at: 2026-10-14T17:32:37Z
       mode: "update"
       note: "Add cross-repository umbrella coordination and scoped Mori publication without changing implementation ownership."
+    - model: "gpt-6.1-sol"
+      harness: "codex-cli"
+      at: 2026-10-17T05:02:30Z
+      mode: "implement"
+      note: "Start capability contract delivery under the cross-repository umbrella."
 ---
 
 # Publish verified Haskell toolchain capabilities and support evidence
@@ -53,7 +58,7 @@ The independent channel follow-ons are `mori://shinzui/haskell-nix/plans/19-pre-
 
 | # | Title | Path | Hard Deps | Soft Deps | Status |
 |---|-------|------|-----------|-----------|--------|
-| 4 | Publish compiler capabilities and an explicit platform support matrix | docs/plans/4-publish-compiler-capabilities-and-an-explicit-platform-support-matrix.md | None | None | Not Started |
+| 4 | Publish compiler capabilities and an explicit platform support matrix | docs/plans/4-publish-compiler-capabilities-and-an-explicit-platform-support-matrix.md | None | None | In Progress |
 | 5 | Exercise GHC Cabal and HLS in toolchain compatibility checks | docs/plans/5-exercise-ghc-cabal-and-hls-in-toolchain-compatibility-checks.md | EP-4 | None | Not Started |
 
 ## Dependency Graph
@@ -79,19 +84,12 @@ The lasting boundaries belong in the children’s ADRs. The compiler/tooling fla
 
 ## Progress
 
-
-- [ ] EP-4 M1: Declare and validate policy.
-- [ ] EP-4 M2: Export actual capabilities and preserve old derivation identities.
-- [ ] EP-4 M3: Migrate discovery and document evidence semantics.
-- [ ] EP-5 M1: Exercise GHC, offline Cabal, and Custom Setup.
-- [ ] EP-5 M2: Exercise HLS editor sessions and negative cases.
-- [ ] EP-5 M3: Generate CI coverage and publish complete behavioral receipts.
-- [ ] EP-5 M4: Verify fresh-worker retrieval and finalize support evidence.
+Plan 4 is In Progress. Its pure policy and 24 native Apple Silicon fixtures pass. Legacy tools, bundles and shells retain their derivations on all three systems. Channel discovery and documentation are implemented. Native Linux policy-check execution is blocked by the configured builder’s missing SSH key; plan 4 remains unfinished and plan 5 remains Not Started under its whole-child prerequisite. Existing bundles realize on both CI systems, without establishing fresh-worker cache or behavioral evidence.
 
 ## Surprises & Discoveries
 
 
-No implementation results are recorded. The initial inspection shows three exported systems and two CI systems; this mismatch motivates honest coverage reporting rather than automatic support expansion.
+The additive metadata contract preserves tool derivations. The current worker can substitute Linux bundles but cannot execute the new Linux check because the configured SSH key is missing. Substitution, native behavior and fresh-worker cache verification remain distinct claims.
 
 ## Decision Log
 
@@ -108,7 +106,7 @@ No implementation results are recorded. The initial inspection shows three expor
 ## Outcomes & Retrospective
 
 
-Planning only. Two child plans and their intention bindings exist; toolchain capability contracts, native probes, CI changes, cache receipts, and ADRs remain to be implemented. Complete this master plan only when both children meet their acceptance, required systems have separate native behavior and fresh-worker retrieval evidence, and durable decisions have been distilled into ADRs.
+The policy/capability contract and ADR 1 are implemented; plan 4 awaits its native Linux acceptance. Native behavioral probes, CI changes and fresh-worker cache receipts remain under plan 5. Complete this master plan only when both children meet their acceptance, required systems have separate native behavior and fresh-worker retrieval evidence, and durable decisions have been distilled into ADRs.
 
 ## Revision Notes
 

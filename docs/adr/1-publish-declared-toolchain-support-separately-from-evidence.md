@@ -1,0 +1,51 @@
+# Publish declared toolchain support separately from evidence
+
+Status: Accepted
+
+Date: 2026-10-17
+
+## Context
+
+Consumers previously discovered compiler names by inspecting a particular system's
+toolchains. Exported bundles and advertised substituters did not express whether
+native Cabal, Custom Setup, HLS or fresh-worker substitution had been verified.
+The toolchain also has available aarch64 Linux outputs without a required CI worker.
+
+## Decision
+
+Keep one validated, pure policy for compiler versions, systems, availability, HLS
+and CI requirements. Export it as `lib.toolchainPolicy`, retaining all existing
+per-system APIs. Capability metadata reads actual tool derivations and checks
+declared versions and the HLS compiler identity. It never executes tools or queries
+the network during evaluation.
+
+Native behavioral and fresh-worker cache evidence are independent claims. Accept
+only complete matching receipts bound to the source and nixpkgs revisions, compiler,
+system, recipe digest, derivations and outputs. Missing, malformed, incomplete or
+stale evidence is unknown. The Cabal executable version cannot establish Custom
+Setup's linked Cabal version or supported formats. Advertising cache configuration
+does not prove substitution. Cache receipts require initially absent bundle/HLS
+outputs and successful substitution with local builds disabled.
+
+Descriptive metadata and evidence remain outside tool derivations. The effective
+recipe digest includes actual tools and operative policy, excluding explanations
+and observation metadata. Existing compiler, bundle and shell identities must be
+preserved when introducing this reporting contract.
+
+## Consequences
+
+Consumers can discover compiler names without choosing a system, then check the
+specific compiler identity before composing a project shell. Existing consumers
+continue using `ghcVersions`, `defaultGhc` and `mkDevShell`. Availability and CI intent
+can be published before runtime or fresh-worker verification without overstating
+support. Toolchain changes invalidate evidence explicitly; documentation changes
+do not force compiler builds.
+
+## Validation
+
+`checks.<system>.toolchain-policy` covers invalid declarations, JSON-only metadata,
+matching and stale receipts, missing probes, incomplete Setup observations, and
+nonfresh or incomplete cache claims. Before/after identity snapshots and the
+legacy consumer fixture verify API compatibility. Native runtime and cache probes
+belong to [plan 5](../plans/5-exercise-ghc-cabal-and-hls-in-toolchain-compatibility-checks.md);
+their results are not implied by this decision.

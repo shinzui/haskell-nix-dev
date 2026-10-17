@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "sourceRevisionBefore": "08bc32146d0c5a712b6f2fdb1650acf254bd8304",
+  "nixpkgsRevision": "d5dfd8e6716dde34398bc14bc87c10dece9c8c68",
+  "identityComparisons": {
+    "tools": {
+      "unchanged": true,
+      "systems": {
+        "aarch64-darwin": {
+          "compilers": {
+            "ghc9124": {
+              "cabal": "/nix/store/kawy5yd6bnbi92gdkv9qfm4d42i79z3z-cabal-install-3.16.1.0.drv",
+              "compiler": "/nix/store/09j558h3q1pcl27nhy5hsg07xc3myzp7-ghc-9.12.4.drv",
+              "hls": "/nix/store/w52k49pwsjaiky4pd3as9ig52g7pncdk-haskell-language-server-2.13.0.0.drv"
+            },
+            "ghc9141": {
+              "cabal": "/nix/store/kawy5yd6bnbi92gdkv9qfm4d42i79z3z-cabal-install-3.16.1.0.drv",
+              "compiler": "/nix/store/2qddhfw2sr2iq7g1r9ky8grv4sryclx0-ghc-9.14.1.drv",
+              "hls": null
+            }
+          },
+          "defaultGhc": "ghc9124"
+        },
+        "aarch64-linux": {
+          "compilers": {
+            "ghc9124": {
+              "cabal": "/nix/store/rx6vh0pn43vpragkvih021dp6khssbln-cabal-install-3.16.1.0.drv",
+              "compiler": "/nix/store/vypfp3vcwxm6vhg7dyqsn48184s67arj-ghc-9.12.4.drv",
+              "hls": "/nix/store/znrikgv3cvisqr7zq8z0pmzc5h314vcr-haskell-language-server-2.13.0.0.drv"
+            },
+            "ghc9141": {
+              "cabal": "/nix/store/rx6vh0pn43vpragkvih021dp6khssbln-cabal-install-3.16.1.0.drv",
+              "compiler": "/nix/store/d8jyqyw4lp2nr6xzkp5xrhkyn1n9lj2c-ghc-9.14.1.drv",
+              "hls": null
+            }
+          },
+          "defaultGhc": "ghc9124"
+        },
+        "x86_64-linux": {
+          "compilers": {
+            "ghc9124": {
+              "cabal": "/nix/store/lmm4369mmlz5xr3d4gmv6j3p1z1r3zsh-cabal-install-3.16.1.0.drv",
+              "compiler": "/nix/store/08qkkbbl2kfwl1hhwv61zslrcfz8ax5n-ghc-9.12.4.drv",
+              "hls": "/nix/store/my6nxjz11w673j9y78f23c2x5brrrlgc-haskell-language-server-2.13.0.0.drv"
+            },
+            "ghc9141": {
+              "cabal": "/nix/store/lmm4369mmlz5xr3d4gmv6j3p1z1r3zsh-cabal-install-3.16.1.0.drv",
+              "compiler": "/nix/store/5v7qcf5svbzwpxrqmkdcd8vm75i7dvzn-ghc-9.14.1.drv",
+              "hls": null
+            }
+          },
+          "defaultGhc": "ghc9124"
+        }
+      }
+    },
+    "bundles": {
+      "unchanged": true,
+      "systems": {
+        "aarch64-darwin": {
+          "default": "/nix/store/5xf2jmz4qrzcnw39qrfc67yag3zf5qwf-haskell-toolchain-ghc9124.drv",
+          "toolchain-ghc9124": "/nix/store/5xf2jmz4qrzcnw39qrfc67yag3zf5qwf-haskell-toolchain-ghc9124.drv",
+          "toolchain-ghc9141": "/nix/store/j1db2qim018ds56566k3hmn9234f03nl-haskell-toolchain-ghc9141.drv"
+        },
+        "aarch64-linux": {
+          "default": "/nix/store/vwgmal2gqq06m3axsivaldilih78z80s-haskell-toolchain-ghc9124.drv",
+          "toolchain-ghc9124": "/nix/store/vwgmal2gqq06m3axsivaldilih78z80s-haskell-toolchain-ghc9124.drv",
+          "toolchain-ghc9141": "/nix/store/fv079zpyg536pil3vcq0g07bazaan519-haskell-toolchain-ghc9141.drv"
+        },
+        "x86_64-linux": {
+          "default": "/nix/store/amrjzjrjs0r64m8bp2n23yk26mjsm550-haskell-toolchain-ghc9124.drv",
+          "toolchain-ghc9124": "/nix/store/amrjzjrjs0r64m8bp2n23yk26mjsm550-haskell-toolchain-ghc9124.drv",
+          "toolchain-ghc9141": "/nix/store/2bp8zs2088fgi96rb5dclkdld6kk5nqa-haskell-toolchain-ghc9141.drv"
+        }
+      }
+    },
+    "shells": {
+      "unchanged": true,
+      "systems": {
+        "aarch64-darwin": {
+          "default": "/nix/store/n7w5m01srvpglz5kgxw2xy2rhgm9gqdm-nix-shell.drv",
+          "ghc9124": "/nix/store/n7w5m01srvpglz5kgxw2xy2rhgm9gqdm-nix-shell.drv",
+          "ghc9141": "/nix/store/dz9zp4z80gk13jhlilc5cc40s76syjna-nix-shell.drv"
+        },
+        "aarch64-linux": {
+          "default": "/nix/store/s0aqmpyp38xs1987c8bhssy7jijh62sx-nix-shell.drv",
+          "ghc9124": "/nix/store/s0aqmpyp38xs1987c8bhssy7jijh62sx-nix-shell.drv",
+          "ghc9141": "/nix/store/362mbg6m27vby81kcj4cijdlm8ndid3m-nix-shell.drv"
+        },
+        "x86_64-linux": {
+          "default": "/nix/store/m3m8mgamzm0jcv9g6h566cpjxyhf70k4-nix-shell.drv",
+          "ghc9124": "/nix/store/m3m8mgamzm0jcv9g6h566cpjxyhf70k4-nix-shell.drv",
+          "ghc9141": "/nix/store/cd2mm3fsghikrfkpj7aiz8vi6nnpgwh4-nix-shell.drv"
+        }
+      }
+    }
+  },
+  "legacyConsumer": {
+    "compilerNames": [
+      "ghc9124",
+      "ghc9141"
+    ],
+    "defaultGhc": "ghc9124"
+  },
+  "policyFixtures": {
+    "nativeSystem": "aarch64-darwin",
+    "passed": 24
+  },
+  "bundleRealization": {
+    "systems": [
+      "aarch64-darwin",
+      "x86_64-linux"
+    ],
+    "status": "passed",
+    "method": "nix build --no-link --max-jobs 0; existing outputs or Cachix substitution; not a fresh-worker claim"
+  },
+  "nativeLinuxPolicyCheck": {
+    "status": "blocked",
+    "reason": "Configured builder cannot authenticate: /etc/nix/builder_ed25519 missing",
+    "system": "x86_64-linux"
+  },
+  "behaviorEvidence": "unknown; DEV-5 has not run",
+  "freshWorkerCacheEvidence": "unknown; warm local realization is insufficient"
+}

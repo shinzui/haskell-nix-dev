@@ -23,6 +23,11 @@ provenance:
       at: 2026-10-14T17:32:37Z
       mode: "update"
       note: "Add cross-repository umbrella coordination and scoped Mori publication without changing implementation ownership."
+    - model: "gpt-6.1-sol"
+      harness: "codex-cli"
+      at: 2026-10-17T05:02:30Z
+      mode: "implement"
+      note: "Implement pure policy and capability metadata while preserving toolchain identities."
 ---
 
 # Publish compiler capabilities and an explicit platform support matrix
@@ -39,16 +44,20 @@ This is the first child of [the toolchain evidence master plan](../masterplans/2
 ## Progress
 
 
-- [ ] M1: Define and validate the declarative policy without changing existing toolchains.
+- [x] (2026-10-17 UTC) M1: Define and validate the declarative policy without changing existing toolchains.
 - [ ] M2: Export per-system capabilities and verify old API and derivation identities.
 - [ ] M3: Migrate compiler-name discovery in the channel, document evidence semantics, and record the ADR.
 
 ## Surprises & Discoveries
 
 
-No implementation experiments have run. Baseline source inspection is recorded in Context and Orientation.
+2026-10-17: The policy check passes 24 native Apple Silicon cases. Actual compiler, Cabal, HLS, bundle and legacy shell derivations are unchanged on all three declared systems. Both compiler bundles realize on Apple Silicon and x86 Linux through existing paths or Cachix substitution with local builds disabled. This is not fresh-worker cache evidence. The legacy consumer fixture and channel discovery both evaluate. [Migration evidence](../evidence/toolchain-capability-migration.json).
+
+Native x86 Linux execution of the new policy check is blocked: the configured builder key `/etc/nix/builder_ed25519` is absent and SSH authentication fails. M2 retains that native gate; a locally evaluated Linux derivation or a substituted bundle cannot satisfy it. M3 code, documentation and ADR are implemented; final acceptance awaits M2.
 
 ## Decision Log
+
+2026-10-17: Preserve the flake parser’s literal `nixConfig` and mirror its advertised cache data in `config/cache.nix`, with a fixture preventing drift. Keep receipts outside tool derivations. The channel prefers the new system-independent policy and retains an explicit legacy adapter for already pinned toolchain revisions; test the new contract through a local override without changing locks.
 
 
 2026-10-14: Publish this effort document to Mori and coordinate with `mori://shinzui/haskell-nix/masterplans/4-coordinate-horizon-inspired-haskell-nix-performance-and-reliability-improvements` through an Integration relationship. Retain this repository's local master/child hierarchy, existing intention, and implementation contract.
@@ -63,7 +72,7 @@ No implementation experiments have run. Baseline source inspection is recorded i
 ## Outcomes & Retrospective
 
 
-Planning only. Implementation, compatibility evidence, and consumer migration are pending.
+The additive policy/capability API, legacy compatibility fixture, channel discovery adapter, documentation and [ADR 1](../adr/1-publish-declared-toolchain-support-separately-from-evidence.md) are implemented. No compiler/tool pins or build identities changed. M1 is accepted; M2 and final child acceptance await native Linux validation. Behavioral and fresh-worker cache evidence remain unknown and belong to plan 5.
 
 ## Context and Orientation
 
