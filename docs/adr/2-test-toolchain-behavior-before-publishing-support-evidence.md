@@ -1,6 +1,6 @@
 # Test toolchain behavior before publishing support evidence
 
-Status: Accepted; native behavior recorded with qualified translated Linux execution; qualified independent-store retrieval and deliberate cache misses recorded; hosted CI publication pending.
+Status: Accepted; native hosted behavior and separate post-publication fresh-worker retrieval verified on both required systems.
 
 Date: 2026-10-17
 
@@ -70,3 +70,5 @@ The Python tests cover incomplete/stale observations, absent runner coverage,
 cache false passes and framed protocol failures. Native smoke checks, exact tool
 identity comparisons and separate retrieval receipts are required before completing
 [plan 5](../plans/5-exercise-ghc-cabal-and-hls-in-toolchain-compatibility-checks.md).
+
+Hosted run [39092793566](https://github.com/shinzui/haskell-nix-dev/actions/runs/39092793566) at `21933607e80ec4660a28a125a6f4c0707e358caf` passes all required native cells and separate retrieval jobs. [Retained evidence](../evidence/toolchain-smoke/2193360-hosted/manifest.json) includes original artifacts/logs, actual cache misses, strict receipt rejection and accepted/rejected Nix views. Earlier translated guest observations retain their original qualification. Evidence remains bound to its observed source revision and must be supplied explicitly; a documentation commit does not inherit a verified status automatically.

@@ -1,0 +1,222 @@
+{
+  "archive": {
+    "bytes": 462776,
+    "path": "raw.tar.gz",
+    "sha256": "0f41d81b99587da43a7bf2a815c311ae67e720178360197e3c9501645a3f3853"
+  },
+  "behavioralStatus": "passed",
+  "cacheStatus": "passed",
+  "cells": [
+    {
+      "behavior": "passed",
+      "behavior_worker": "39092793566:1:aarch64-darwin:build",
+      "cache": "passed",
+      "cache_worker": "39092793566:1:aarch64-darwin:verify-cache",
+      "compiler": "ghc9124",
+      "hls": "passed",
+      "native_execution": "native",
+      "setup_library": "3.14.2.0",
+      "substituted_paths": 4,
+      "system": "aarch64-darwin"
+    },
+    {
+      "behavior": "passed",
+      "behavior_worker": "39092793566:1:aarch64-darwin:build",
+      "cache": "passed",
+      "cache_worker": "39092793566:1:aarch64-darwin:verify-cache",
+      "compiler": "ghc9141",
+      "hls": "not-available",
+      "native_execution": "native",
+      "setup_library": "3.16.0.0",
+      "substituted_paths": 2,
+      "system": "aarch64-darwin"
+    },
+    {
+      "behavior": "passed",
+      "behavior_worker": "39092793566:1:x86_64-linux:build",
+      "cache": "passed",
+      "cache_worker": "39092793566:1:x86_64-linux:verify-cache",
+      "compiler": "ghc9124",
+      "hls": "passed",
+      "native_execution": "native",
+      "setup_library": "3.14.2.0",
+      "substituted_paths": 4,
+      "system": "x86_64-linux"
+    },
+    {
+      "behavior": "passed",
+      "behavior_worker": "39092793566:1:x86_64-linux:build",
+      "cache": "passed",
+      "cache_worker": "39092793566:1:x86_64-linux:verify-cache",
+      "compiler": "ghc9141",
+      "hls": "not-available",
+      "native_execution": "native",
+      "setup_library": "3.16.0.0",
+      "substituted_paths": 2,
+      "system": "x86_64-linux"
+    }
+  ],
+  "conclusion": "success",
+  "execution": "Native hosted aarch64-darwin and x86_64-linux workers; separate dependent cache jobs after synchronous publication.",
+  "members": {
+    "artifacts/toolchain-behavior-aarch64-darwin/capabilities.json": {
+      "bytes": 4367,
+      "sha256": "04353da2fae86bd4072af31bb9b443f5e90746cc83d8b74170de544c5aaf7602"
+    },
+    "artifacts/toolchain-behavior-aarch64-darwin/ghc9124-behavior.json": {
+      "bytes": 10138,
+      "sha256": "6ef7803d73629792e5aecaef0d1569eef2cb6352df28145df0dcc5e18030bc33"
+    },
+    "artifacts/toolchain-behavior-aarch64-darwin/ghc9124.log": {
+      "bytes": 8627,
+      "sha256": "85a82522fbd0b3b59dc5d2c86d421f894c8bcb0df5b75ca558b52cdb4d955be2"
+    },
+    "artifacts/toolchain-behavior-aarch64-darwin/ghc9141-behavior.json": {
+      "bytes": 8766,
+      "sha256": "8e409171d923ddb3d6e310b2da25439c525d3a69d3872aceacf717d52ad8e8b9"
+    },
+    "artifacts/toolchain-behavior-aarch64-darwin/ghc9141.log": {
+      "bytes": 6747,
+      "sha256": "8c11d4a2db4a0716f13bc3b7c0037a0793707d2b5e3c3ba5da25ba065877fd4d"
+    },
+    "artifacts/toolchain-behavior-x86_64-linux/capabilities.json": {
+      "bytes": 4361,
+      "sha256": "c6fc07a853adaa38b1736caea306df9c0ad0967203284eac00602a128ffac02f"
+    },
+    "artifacts/toolchain-behavior-x86_64-linux/ghc9124-behavior.json": {
+      "bytes": 9718,
+      "sha256": "85642ab877e0454efd8bf87a7ce9187ffe2aac81a2ea79b8ef67589ab8b031e2"
+    },
+    "artifacts/toolchain-behavior-x86_64-linux/ghc9124.log": {
+      "bytes": 8162,
+      "sha256": "70e741fec73f1e0c0964240328a5c0ea7125478c6427297831037ddbeeaa185e"
+    },
+    "artifacts/toolchain-behavior-x86_64-linux/ghc9141-behavior.json": {
+      "bytes": 8300,
+      "sha256": "7b1747e3d85ee786a8ea8e919ca556dbdec3b08ef30c776cf0717f54de451efc"
+    },
+    "artifacts/toolchain-behavior-x86_64-linux/ghc9141.log": {
+      "bytes": 6282,
+      "sha256": "ecafba8d3ae40459accc869034e84b7406aa986abd88b36747d38361cbda0f55"
+    },
+    "artifacts/toolchain-cache-aarch64-darwin/capabilities.json": {
+      "bytes": 4367,
+      "sha256": "04353da2fae86bd4072af31bb9b443f5e90746cc83d8b74170de544c5aaf7602"
+    },
+    "artifacts/toolchain-cache-aarch64-darwin/expected-cache-miss.json": {
+      "bytes": 2296,
+      "sha256": "427e6d1bafb06bd131cd83279b7ba25ef14c5909ad757612be712ad13bfbed76"
+    },
+    "artifacts/toolchain-cache-aarch64-darwin/ghc9124-cache.json": {
+      "bytes": 187202,
+      "sha256": "73ad57f8b30cf8338279c74964f7ffa33e4f1f2cc9efbc5694f57cae8630c5dd"
+    },
+    "artifacts/toolchain-cache-aarch64-darwin/ghc9141-cache.json": {
+      "bytes": 8930,
+      "sha256": "c771dff1cbf35b5016ccd5ca17d3d74d88d25555dd0500a1738b178699fcbde2"
+    },
+    "artifacts/toolchain-cache-x86_64-linux/capabilities.json": {
+      "bytes": 4361,
+      "sha256": "c6fc07a853adaa38b1736caea306df9c0ad0967203284eac00602a128ffac02f"
+    },
+    "artifacts/toolchain-cache-x86_64-linux/expected-cache-miss.json": {
+      "bytes": 2290,
+      "sha256": "74dfb19335250591c146213b2d5a0b3bb0ba8477f68b652ca6bf3075670e0475"
+    },
+    "artifacts/toolchain-cache-x86_64-linux/ghc9124-cache.json": {
+      "bytes": 151953,
+      "sha256": "9627b9668ed469b6c6785e6dce3fda99a6e5e8e9a7f20548094a4e3399268765"
+    },
+    "artifacts/toolchain-cache-x86_64-linux/ghc9141-cache.json": {
+      "bytes": 9338,
+      "sha256": "0e81413789b8213bf7bf00df00676ee80a03afe30e6a5be7ff78ff9ffc4694ef"
+    },
+    "source/.github/workflows/build.yml": {
+      "bytes": 4954,
+      "sha256": "9e383e51e449176b4fe025972c983b469c4f9dd987bad3c382e0aac037dc5660"
+    },
+    "source/checks/toolchain-smoke.nix": {
+      "bytes": 1644,
+      "sha256": "836f2272800584ea4cbc28bc39e171e2766745c9551ca71c4aa2feb8ff7bc59c"
+    },
+    "source/config/ci-runners.json": {
+      "bytes": 70,
+      "sha256": "76a6dc2202265bf46288c5090579434276f5ec43b3c70310cc2e864ecab1a20f"
+    },
+    "source/config/toolchain-policy.nix": {
+      "bytes": 651,
+      "sha256": "0cd7fab5a302b400fef804b861a015387e89cc7f602cc3adf757235352d06b5c"
+    },
+    "source/lib/mkToolchainCapabilities.nix": {
+      "bytes": 5911,
+      "sha256": "deb61d0ec744d83f71888f1cd9846200526acc68b180611c16616baf21318479"
+    },
+    "source/scripts/check-hls-session.py": {
+      "bytes": 9807,
+      "sha256": "f5f1979b3b5b81a2e442935f3a2ba1c51c4724ed3abe85a20145ff956bc843f7"
+    },
+    "source/scripts/check-toolchain-cache-miss.py": {
+      "bytes": 3445,
+      "sha256": "ae52826c0179d12e8610a473b2e74e0f3806fa469614904dfe0248290c3e4edc"
+    },
+    "source/scripts/toolchain-evidence.py": {
+      "bytes": 11206,
+      "sha256": "0e2d2086ba0c6782bea4e9ca884c4d7f160a6ab357c8e45dde40c7a2fd441088"
+    },
+    "verification/mp4-dev5-hosted-39092793566-jobs.json": {
+      "bytes": 11948,
+      "sha256": "2f35a63efde7b02539b87d069e24b5678e7947add79e6e61a946dab5007ae6a1"
+    },
+    "verification/mp4-dev5-hosted-39092793566.log": {
+      "bytes": 791139,
+      "sha256": "e79b5d75722288c192f50c9e4073029cee44cd70bd27d984e74cb052d1016020"
+    },
+    "verification/mp4-dev5-hosted-evidence-input.json": {
+      "bytes": 412824,
+      "sha256": "e6ff1f67e578d4869e7817b6ecbb80c7bbb47de831342fa697fde37da565f94f"
+    },
+    "verification/mp4-dev5-hosted-evidence-view.json": {
+      "bytes": 17710,
+      "sha256": "4adda383733f32c7f3d0a371c63e5e4e9b2494a205c0eef8f0f13134b6c02db2"
+    },
+    "verification/mp4-dev5-hosted-evidence-view.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verification/mp4-dev5-hosted-evidence-view.nix": {
+      "bytes": 482,
+      "sha256": "af4f2c889b5720cb21a026abf8e13d6e6c0d9a217c877e45cb2be0269efd46d2"
+    },
+    "verification/mp4-dev5-hosted-invalid-evidence.json": {
+      "bytes": 412500,
+      "sha256": "8cd68297ba3eb9a4cdf1bded1c1284b4af64a437e6b3851cdcdf663ed4179cd2"
+    },
+    "verification/mp4-dev5-hosted-run-39092793566.json": {
+      "bytes": 8819,
+      "sha256": "9965e880d6c7d9415eaa0ff5ac6f52af3d9f7ea255174d85c60b7dac45c4386d"
+    },
+    "verification/mp4-dev5-hosted-run-api-39092793566.json": {
+      "bytes": 12724,
+      "sha256": "9e915a1f16ec2d02abc074a422dd320ae6d6c4cb737b83a8f33d64500a64eff8"
+    },
+    "verification/mp4-dev5-hosted-verification.json": {
+      "bytes": 1743,
+      "sha256": "c2ced91a12a8d299925651085bd365f86ab7eea9a8c477b7c3e2474eafcbb25a"
+    },
+    "verification/mp4-dev5-verify-hosted.py": {
+      "bytes": 2582,
+      "sha256": "464a9d0bffc52da8b8d21a7b333781558574366c17aa91b02564fefbabd46b8a"
+    }
+  },
+  "negativeChecks": {
+    "both_unpublished_cache_misses_rejected_with_builds_disabled": true,
+    "forged_tool_identity_rejected_in_all_four_cells": true,
+    "omitted_required_hls_rejected_in_both_default_cells": true
+  },
+  "qualification": "Receipt counts are declared tool outputs, not complete closure path counts. Evidence applies to this exact source revision; default capability views remain unknown. Unrequired aarch64-linux has no hosted acceptance.",
+  "runId": 39092793566,
+  "runUrl": "https://github.com/shinzui/haskell-nix-dev/actions/runs/39092793566",
+  "schemaVersion": 1,
+  "sourceProject": "mori://shinzui/haskell-nix-dev",
+  "sourceRevision": "21933607e80ec4660a28a125a6f4c0707e358caf"
+}

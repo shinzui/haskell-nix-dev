@@ -233,8 +233,12 @@ smoke receipts for both systems are retained under
 [the immutable smoke batch](docs/evidence/toolchain-smoke/0d18148/manifest.json);
 Linux ran under Apple amd64 translation with the documented guest limits.
 Four separate independent-store cache receipts and both-system disabled-builder
-cache-miss negatives also pass for that exact revision. Hosted CI publication
-remains pending. The collector
+cache-miss negatives also pass for that exact revision. A later
+[hosted batch](docs/evidence/toolchain-smoke/2193360-hosted/manifest.json) at
+`21933607e80ec4660a28a125a6f4c0707e358caf` passes all required cells on native
+Apple Silicon and x86 Linux, then retrieves initially absent outputs on separate
+workers after publication. Actual missing-HLS and forged-identity receipts are
+rejected. The collector
 requires custom bundle/HLS metadata from Shinzui and retrieves the closure using
 Shinzui plus the explicit standard NixOS upstream, with local and remote builders
 disabled. It records both sources and uses local validity checks before and after

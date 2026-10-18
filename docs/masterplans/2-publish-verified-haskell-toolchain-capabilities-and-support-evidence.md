@@ -64,7 +64,7 @@ The independent channel follow-ons are `mori://shinzui/haskell-nix/plans/19-pre-
 | # | Title | Path | Hard Deps | Soft Deps | Status |
 |---|-------|------|-----------|-----------|--------|
 | 4 | Publish compiler capabilities and an explicit platform support matrix | docs/plans/4-publish-compiler-capabilities-and-an-explicit-platform-support-matrix.md | None | None | Complete |
-| 5 | Exercise GHC Cabal and HLS in toolchain compatibility checks | docs/plans/5-exercise-ghc-cabal-and-hls-in-toolchain-compatibility-checks.md | EP-4 | None | In Progress |
+| 5 | Exercise GHC Cabal and HLS in toolchain compatibility checks | docs/plans/5-exercise-ghc-cabal-and-hls-in-toolchain-compatibility-checks.md | EP-4 | None | Complete |
 
 ## Dependency Graph
 
@@ -90,9 +90,9 @@ The lasting boundaries belong in the children’s ADRs. The compiler/tooling fla
 ## Progress
 
 - [x] (2026-10-17) Reconcile compiler policy, cross-repository ownership, scoped publication and accepted Apple Silicon evidence.
-- [ ] Accept the behavioral verification and separate fresh-worker retrieval/integration gates.
+- [x] (2026-10-18) Accept native hosted behavior and separate post-publication fresh-worker retrieval for both required systems, including malformed-receipt rejection and actual disabled-builder misses; [immutable evidence](../evidence/toolchain-smoke/2193360-hosted/manifest.json).
 
-Plan 4 is Complete. All 25 policy fixtures pass on Apple Silicon and in the user-selected translated x86 Linux Apple guest. Actual Linux tool/bundle identities match the migration record; all prior shell/consumer contracts remain valid. The qualified guest execution is retained in [Linux evidence](../evidence/toolchain-capability-linux.json). Plan 5 is In Progress: M1 and M2 pass on both systems at immutable revision `0d181488fafc6c4c6e03e4aef2570d1c39cc729b`, with Linux translation/guest limits retained. Four complete behavioral receipts and original logs are retained in [the smoke batch](../evidence/toolchain-smoke/0d18148/manifest.json), along with exact capability views and rejected missing/forged observations. Fifteen controlled Python and 29 policy contracts pass. Policy-derived CI and separate retrieval jobs are implemented; four independent-store retrieval receipts and both-system deliberate misses now pass the qualified local fresh-worker gate. Actual hosted publication/run evidence remains open under M3; the child and master remain In Progress.
+Plan 4 is Complete. All 25 policy fixtures pass on Apple Silicon and in the user-selected translated x86 Linux Apple guest. Actual Linux tool/bundle identities match the migration record; all prior shell/consumer contracts remain valid. The qualified guest execution is retained in [Linux evidence](../evidence/toolchain-capability-linux.json). Plan 5 is Complete. Earlier local acceptance: M1 and M2 pass on both systems at immutable revision `0d181488fafc6c4c6e03e4aef2570d1c39cc729b`, with Linux translation/guest limits retained. Four complete behavioral receipts and original logs are retained in [the smoke batch](../evidence/toolchain-smoke/0d18148/manifest.json), along with exact capability views and rejected missing/forged observations. Fifteen controlled Python and 29 policy contracts pass. Policy-derived CI and separate retrieval jobs are implemented; four independent-store retrieval receipts and both-system deliberate misses now pass the qualified local fresh-worker gate. Hosted run [39092793566](https://github.com/shinzui/haskell-nix-dev/actions/runs/39092793566) subsequently passes at `21933607e80ec4660a28a125a6f4c0707e358caf`: all required native behavior cells and separate fresh-worker retrieval jobs pass. Exact Nix evidence views accept complete receipts and reject missing HLS/forged identities. Both children and this master are Complete.
 
 ## Surprises & Discoveries
 
@@ -116,7 +116,7 @@ The additive metadata contract preserves tool derivations. The current worker ca
 ## Outcomes & Retrospective
 
 
-The policy/capability contract, unchanged identities, legacy/channel integration and qualified Linux policy execution are accepted; plan 4 and ADR 1 are complete. Native behavioral probes, CI changes and fresh-worker cache receipts remain under plan 5. Complete this master plan only when both children meet their acceptance, required systems have separate native behavior and fresh-worker retrieval evidence, and durable decisions have been distilled into ADRs.
+The policy/capability contract, unchanged identities, legacy/channel integration and qualified Linux policy execution are accepted; plan 4 and ADR 1 are complete. Plan 5 now supplies native hosted GHC/Cabal/Setup/HLS behavior, separate post-publication retrieval and deliberate cache-miss evidence for every required cell. Both children and this master are Complete. ADR 2 records the durable publication, validity and strict receipt rules. Receipt binding prevents an old successful run from silently certifying a later source revision; unrequired platforms and default unsupplied evidence remain unknown.
 
 ## Revision Notes
 

@@ -9,7 +9,7 @@ in  AgentPlans.AgentPlansCatalog::{
       [ AgentPlans.ExposedPlan::{
         , kind = AgentPlans.PlanKind.MasterPlan
         , file = "docs/masterplans/2-publish-verified-haskell-toolchain-capabilities-and-support-evidence.md"
-        , status = AgentPlans.PlanStatus.InProgress
+        , status = AgentPlans.PlanStatus.Complete
         , owner = None Text
         , summary = None Text
         , dependencies =
@@ -38,7 +38,7 @@ in  AgentPlans.AgentPlansCatalog::{
       , AgentPlans.ExposedPlan::{
         , kind = AgentPlans.PlanKind.ExecPlan
         , file = "docs/plans/5-exercise-ghc-cabal-and-hls-in-toolchain-compatibility-checks.md"
-        , status = AgentPlans.PlanStatus.InProgress
+        , status = AgentPlans.PlanStatus.Complete
         , owner = None Text
         , summary = None Text
         , dependencies =
