@@ -1,8 +1,17 @@
+---
+type: Architecture Decision Record
+title: Test toolchain behavior before publishing support evidence
+description: Derive smoke checks and required CI jobs from the toolchain policy so GHC, Cabal, and HLS behavior is verified before publishing support evidence.
+timestamp: 2026-10-18T03:30:25Z
+docId: ADR-2
+status: Accepted; native hosted behavior and separate post-publication fresh-worker retrieval verified on both required systems.
+date: 2026-10-17
+generated:
+  by: claude-cli/claude-sonnet-5
+  at: "2026-11-20T18:16:04Z"
+---
+
 # Test toolchain behavior before publishing support evidence
-
-Status: Accepted; native hosted behavior and separate post-publication fresh-worker retrieval verified on both required systems.
-
-Date: 2026-10-17
 
 ## Context
 

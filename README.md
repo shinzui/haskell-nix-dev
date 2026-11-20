@@ -191,6 +191,15 @@ nix build --no-link --print-build-logs .#checks.aarch64-darwin.toolchain-smoke-g
 python3 -m unittest discover -s scripts/tests -p 'test_toolchain_*.py'
 ```
 
+`nix flake check` also type-checks `docs/adr/profile.dhall`
+(`.#checks.<system>.docs-adr-profile`), catching a corrupted or hand-forked descriptor. That
+check does not enforce the profile against the ADR corpus itself; run the strict OKF gate with
+the `okf` CLI before merging any `docs/adr/` change:
+
+```bash
+okf validate docs/adr --profile docs/adr/profile.dhall --profile-enforce --log-enforce
+```
+
 Each check compiles and runs a direct GHC program, builds a Simple Cabal package
 offline with an empty HOME, and probes Custom Setup formats using the compiler's
 registered Cabal library. The HLS-enabled cell also requires an initialized editor

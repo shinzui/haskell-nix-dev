@@ -1,8 +1,17 @@
+---
+type: Architecture Decision Record
+title: Publish declared toolchain support separately from evidence
+description: Export toolchain capability metadata as a pure policy distinct from native runtime and cache verification evidence.
+timestamp: 2026-10-17T16:18:37Z
+docId: ADR-1
+status: Accepted
+date: 2026-10-17
+generated:
+  by: claude-cli/claude-sonnet-5
+  at: "2026-11-20T18:16:04Z"
+---
+
 # Publish declared toolchain support separately from evidence
-
-Status: Accepted
-
-Date: 2026-10-17
 
 ## Context
 

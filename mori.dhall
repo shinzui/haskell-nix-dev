@@ -1,6 +1,6 @@
 let Schema =
-      https://raw.githubusercontent.com/shinzui/mori-schema/06588f0a31e97784398f1260bc88321684219908/package.dhall
-        sha256:4f9f90bd930eb8d27e8bce70e504d7d366bc302d58a139c9b6874b8c51c952e4
+      https://raw.githubusercontent.com/shinzui/mori-schema/94bc56785e632a3b7a3f260d66dfea9570e1bef3/package.dhall
+        sha256:98c63c91aa308963b92bcdd08132be1965795a13ea03e25e6638775ecaf1bdc7
 
 in  Schema.Project::{
     , project = Schema.ProjectIdentity::{
@@ -17,6 +17,15 @@ in  Schema.Project::{
       [ Schema.Repo::{
         , name = "haskell-nix-dev"
         , github = Some "shinzui/haskell-nix-dev"
+        }
+      ]
+    , okfBundles =
+      [ Schema.OkfBundle::{
+        , name = "adrs"
+        , path = "docs/adr"
+        , profile = Some "docs/adr/profile.dhall"
+        , okfVersion = "0.2"
+        , description = Some "Durable architecture decisions"
         }
       ]
     }

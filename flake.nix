@@ -70,12 +70,34 @@
             {
               inherit ghc;
               compiler = hp.ghc;
+              runtimeCompiler = runtimeCompilerFor hp.ghc;
               hls =
                 if hlsSupported ghc
                 then hl.disableLibraryProfiling hp.haskell-language-server
                 else null;
               cabal = pkgs.cabal-install;
             };
+
+          # A runtime-only rebuild of a toolchain compiler for consumers that only *run* Haskell
+          # (for example `runghc` inside a minimal image): same source, version and pinned
+          # nixpkgs as `compiler`, but without profiling libraries or any documentation, so its
+          # closure no longer drags in the multi-hundred-MiB `doc` output. nixpkgs'
+          # `enableDocs = false` alone only drops the sphinx manuals (hadrian
+          # `--docs=no-sphinx`); library Haddocks are still built and GHC's package database
+          # keeps referencing them, so hadrian's docs selection is forced to `none` as well.
+          # See docs/plans/6-publish-a-docs-free-runtime-ghc-for-each-toolchain-compiler.md.
+          runtimeCompilerFor = compiler:
+            let
+              base = compiler.override { enableDocs = false; enableProfiledLibs = false; };
+              docsFlags = builtins.filter (pkgs.lib.hasPrefix "--docs=") base.hadrianFlags;
+            in
+            assert pkgs.lib.assertMsg (builtins.length docsFlags == 1)
+              "runtimeCompiler: expected exactly one hadrian --docs= flag for ${compiler.name}, found ${builtins.toJSON docsFlags}";
+            base.overrideAttrs (old: {
+              hadrianFlags = map
+                (flag: if pkgs.lib.hasPrefix "--docs=" flag then "--docs=none" else flag)
+                old.hadrianFlags;
+            });
 
           toolchains = pkgs.lib.genAttrs availableGhcs toolchainFor;
 
@@ -162,9 +184,18 @@
                 policyCell = toolchainPolicy.systems.${system}.compilers.${ghc};
                 expectedVersion = toolchainPolicy.compilers.${ghc}.expectedVersion;
                 context = toolchainCapabilities.compilers.${ghc}.context;
-              })) // {
+              })) // (pkgs.lib.mapAttrs'
+            (ghc: toolchain: pkgs.lib.nameValuePair "toolchain-runtime-${ghc}"
+              (import ./checks/toolchain-runtime.nix {
+                inherit pkgs;
+                compilerKey = ghc;
+                inherit (toolchain) runtimeCompiler;
+                expectedVersion = toolchainPolicy.compilers.${ghc}.expectedVersion;
+              }))
+            toolchains) // {
             project-shell-contract = import ./checks/project-shell-contract.nix { inherit pkgs; };
             toolchain-policy = import ./checks/toolchain-policy.nix { inherit pkgs; };
+            docs-adr-profile = import ./checks/docs-adr-profile.nix { inherit pkgs; };
           };
         });
     in
